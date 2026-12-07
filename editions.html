@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Editions — RepCar documentation</title>
-<meta name="description" content="Dakidarts®, Codester and demo: what changes for the buyer.">
+<meta name="description" content="Dakidarts® and Codester: licensing, enforcement and demo mode.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://repcar.dakidarts.com/editions.html">
-<meta property="og:title" content="Editions — RepCar"><meta property="og:description" content="Dakidarts®, Codester and demo: what changes for the buyer.">
+<meta property="og:title" content="Editions — RepCar"><meta property="og:description" content="Dakidarts® and Codester: licensing, enforcement and demo mode.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://repcar.dakidarts.com/editions.html">
 <meta name="theme-color" content="#0b2154">
 <link rel="icon" href="assets/favicon.svg">
@@ -33,24 +33,27 @@
     <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="features.html" class="">Features</a><a href="installation.html" class="">Installation</a><a href="first-site.html" class="">First site checklist</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="editions.html" class="active">Editions</a><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Package contents</a><a href="deployment.html" class="">Going live</a><a href="i18n.html" class="">Languages</a><a href="testing.html" class="">Launch checklist</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
   </aside>
   <main class="docs-main"><article>
-<h1>Editions: Dakidarts®, Codester and demo</h1>
-<p class="lead">RepCar ships as one product in three packages. Every public page, the Content Studio, the workshop, commerce, payments, marketing and support work the same way. The difference is how the package handles licensing and public writes.</p>
-<div class="table-scroll"><table class="compare-table"><thead><tr><th>Everyday use</th><th>Dakidarts®</th><th>Codester</th><th>Demo</th></tr></thead><tbody>
-<tr><td>Where it is sold</td><td>dakidarts.com</td><td>Codester</td><td>Hosted product showcase</td></tr>
-<tr><td>Licence key</td><td><i class="fa-solid fa-check yes"></i> One key per production site</td><td><i class="fa-solid fa-xmark no"></i> Not required</td><td><i class="fa-solid fa-xmark no"></i> Not required</td></tr>
-<tr><td>Public forms and checkout</td><td><i class="fa-solid fa-check yes"></i> Live</td><td><i class="fa-solid fa-check yes"></i> Live</td><td><i class="fa-solid fa-lock"></i> Blocked</td></tr>
-<tr><td>Content Studio saves</td><td><i class="fa-solid fa-check yes"></i> Allowed by role</td><td><i class="fa-solid fa-check yes"></i> Allowed by role</td><td><i class="fa-solid fa-lock"></i> Read-only preview</td></tr>
-<tr><td>Payments, email and sign-in providers</td><td>Included</td><td>Included</td><td>Shown but read-only</td></tr>
-<tr><td>Best for</td><td>Agency or client project with a licence</td><td>Client project without licence calls</td><td>Trying the product before purchase</td></tr>
+<h1>Editions: Dakidarts® and Codester</h1>
+<p class="lead">RepCar ships as two buyer editions. Every public page, the Content Studio, the workshop, commerce, payments, marketing and support work the same way. The difference is licensing. Demo mode is an environment flag for a hosted showcase, not a package you buy.</p>
+<div class="table-scroll"><table class="compare-table"><thead><tr><th>Everyday use</th><th>Dakidarts®</th><th>Codester</th></tr></thead><tbody>
+<tr><td>Where it is sold</td><td>dakidarts.com</td><td>Codester</td></tr>
+<tr><td>Licence key</td><td><i class="fa-solid fa-check yes"></i> One key per production site</td><td><i class="fa-solid fa-xmark no"></i> No RepCar key</td></tr>
+<tr><td>LicenseHub enforcement</td><td><i class="fa-solid fa-check yes"></i> Always on, cannot be disabled from <code>.env</code></td><td><i class="fa-solid fa-minus"></i> Not included</td></tr>
+<tr><td>Marketplace licence</td><td>Dakidarts® licence terms</td><td><i class="fa-solid fa-check yes"></i> Codester marketplace licence still applies</td></tr>
+<tr><td>Public forms and checkout</td><td><i class="fa-solid fa-check yes"></i> Live</td><td><i class="fa-solid fa-check yes"></i> Live</td></tr>
+<tr><td>Content Studio saves</td><td><i class="fa-solid fa-check yes"></i> Allowed by role</td><td><i class="fa-solid fa-check yes"></i> Allowed by role</td></tr>
+<tr><td>Payments, email and sign-in providers</td><td>Included</td><td>Included</td></tr>
+<tr><td>Best for</td><td>Agency or client project with a Dakidarts® licence</td><td>Buyers who purchased from Codester</td></tr>
 </tbody></table></div>
 
 <h2 id="dakidarts">Dakidarts®</h2>
-<p>Your purchase includes a licence key and access to the owner licence screen. Activate once on the final domain, then run the business normally. The key protects the installation; it does not limit any product feature.</p>
+<p>Your purchase includes a licence key and access to the owner licence screen. Activate once on the final domain, then run the business normally. LicenseHub is <strong>always enforced</strong> in this edition; it is not an optional setting.</p>
+<div class="callout callout--warn"><i class="fa-solid fa-lock"></i><div><strong>One licence, one installation.</strong> The edition marker is baked into the archive. There is no <code>.env</code> switch to disable LicenseHub or turn a Dakidarts® build into Codester. Using one key on multiple sites breaches the licence and will fail the installation or domain check.</div></div>
 <ul class="check-list">
 <li><i class="fa-solid fa-check"></i><span><strong>Every feature included.</strong> Pages, workshop, shop, invoices, payments, marketing, support, six languages and the staff console.</span></li>
 <li><i class="fa-solid fa-check"></i><span><strong>Rebrand without code.</strong> Change the name, logo, favicon, contact details, colours, fonts, navigation and every public page from the console.</span></li>
 <li><i class="fa-solid fa-check"></i><span><strong>Role-based staff access.</strong> Owners manage the licence and business settings; advisors and technicians get the workspace they need.</span></li>
-<li><i class="fa-solid fa-check"></i><span><strong>Protected domain.</strong> The licence is checked against the installation and the public domain after activation.</span></li>
+<li><i class="fa-solid fa-check"></i><span><strong>Protected installation.</strong> The licence is checked against the installation fingerprint and the public domain after activation.</span></li>
 </ul>
 <ol>
 <li>Publish the site on its final HTTPS domain.</li>
@@ -61,22 +64,24 @@
 <p>Read <a href="licensing.html">Your licence and edition</a> for the activation steps.</p>
 
 <h2 id="codester">Codester</h2>
-<p>Codester packages install without a licence key. There is no activation screen or licence call. The Content Studio, staff console, workshop, shop, payments, marketing, support, analytics and six languages are all included.</p>
-<div class="callout"><i class="fa-solid fa-circle-info"></i><div><strong>Codester buyers:</strong> ignore the Licence tab. You do not need a key, and you do not need to change any files to start.</div></div>
+<p>Codester packages skip our LicenseHub. There is no activation screen and no outbound licence request. The Content Studio, staff console, workshop, shop, payments, marketing, support, analytics and six languages are all included.</p>
+<p>The Codester marketplace licence still applies to the download and to each site you build with it. Our code does not enforce that marketplace term; it is a legal obligation between you, Codester and the original seller.</p>
+<div class="callout"><i class="fa-solid fa-circle-info"></i><div><strong>Codester buyers:</strong> ignore the Licence tab. You do not need a RepCar key, and you do not need to change any files to start.</div></div>
 
-<h2 id="demo">Demo</h2>
-<p>The demo package is a public showcase. Visitors can browse, sign in with a sample account and explore the editor, but saving, publishing, booking, ordering and settings changes are blocked. Use a separate database and never place real customer data in a demo.</p>
+<h2 id="demo-mode">Demo mode is an environment, not an edition</h2>
+<p>Buyers receive Dakidarts® or Codester. The hosted showcase uses <code>REPCAR_DEMO_MODE=1</code> with a separate database so visitors can explore without creating real records. Demo mode blocks public writes through middleware; it is not a package you choose or receive.</p>
+<p>If you run a staging copy, demo mode is a useful safety switch. It is not a way to avoid licensing: a Dakidarts® staging site still needs a valid licence, and a Codester staging site remains under the Codester marketplace licence.</p>
 
-<h2 id="check">Which package do I have?</h2>
-<p>The archive name and the <strong>Space → Settings → Distribution</strong> tab both show the package. If the name is <code>repcar-dakidarts</code>, use the licence screen. If it is <code>repcar-codester</code>, there is nothing to activate. A <code>repcar-demo</code> package is read-only by design.</p>
+<h2 id="check">Which archive do I have?</h2>
+<p>The archive name and the <strong>Space → Settings → Distribution</strong> tab both show the edition. If the name is <code>repcar-dakidarts</code>, use the licence screen. If it is <code>repcar-codester</code>, there is nothing to activate with us. There is no demo archive sold to buyers.</p>
 
-<h2 id="switch">Can I change package later?</h2>
-<p>Your purchase determines the package. Moving between Dakidarts® and Codester is a commercial change, not a setting to flip on a live site. Contact support before replacing files or changing the package, and always take a database and media backup first. A package copy contains different licensing behaviour and must not be pasted over another package.</p>
+<h2 id="switch">Can I change edition later?</h2>
+<p>Your purchase determines the edition. Moving between Dakidarts® and Codester is a commercial change, not a setting to flip on a live site. Contact support before replacing files or changing the edition, and always take a database and media backup first. The edition marker is baked into the package and must not be pasted over another package.</p>
 
 <h2 id="updates">Updates and upgrades</h2>
 <ol>
 <li>Back up the database, <code>.env</code> and <code>media/</code>.</li>
-<li>Download the update for the same package and verify its checksum.</li>
+<li>Download the update for the same edition and verify its checksum.</li>
 <li>Extract it beside the live site, then copy the new code over the old code while keeping the environment file, database and media.</li>
 <li>Install the updated dependencies, run the database migrations and collect static files.</li>
 <li>Restart the application and check the public home page, sign-in, Content Studio, checkout and one payment webhook.</li>

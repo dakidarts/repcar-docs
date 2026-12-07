@@ -48,6 +48,7 @@ PAGES = {
 <tr><td>Payments</td><td>Accept hosted checkout from Stripe, PayPal or Flutterwave and reconcile the order and invoice automatically.</td></tr>
 <tr><td>Marketing</td><td>Collect newsletter subscribers, build emails, send campaigns and see opens and clicks.</td></tr>
 <tr><td>Support</td><td>Answer contact messages, support tickets and website chat from one queue.</td></tr>
+<tr><td>Customer account</td><td>Vehicles, bookings, orders, invoices, saved Stripe cards, notifications, support, privacy export and account closure.</td></tr>
 <tr><td>Brand and theme</td><td>Change the name, logos, favicon, contact details, social links, colours, fonts, radii and SEO from the console. No code required.</td></tr>
 <tr><td>Languages</td><td>English, French, Spanish, German, Portuguese and Arabic, including right-to-left layout.</td></tr>
 </tbody></table></div>
@@ -158,7 +159,7 @@ PAGES = {
     "installation.html": ("Installation", "Install, seed, sign in and configure the first site.", """
 <h1>Local installation</h1>
 <p class="lead">This guide starts with the ZIP file a buyer downloads. You do not need to be a Django expert to get RepCar running locally. Follow the steps in order and copy one command block at a time.</p>
-<div class="callout"><i class="fa-solid fa-circle-info"></i><div><strong>Which edition did you buy?</strong> The archive name tells you. <code>repcar-dakidarts</code> uses LicenseHub in production. <code>repcar-codester</code> has no licence enforcement. <code>repcar-demo</code> is read-only. The local steps are otherwise identical. See <a href="editions.html">Editions</a> for the full comparison.</div></div>
+<div class="callout"><i class="fa-solid fa-circle-info"></i><div><strong>Which edition did you buy?</strong> The archive name tells you. <code>repcar-dakidarts</code> always enforces LicenseHub. <code>repcar-codester</code> skips our LicenseHub but remains under the Codester marketplace licence. Demo mode is an environment flag, not a package you receive. See <a href="editions.html">Editions</a> for the full comparison.</div></div>
 
 <h2 id="terminal">If you have never used a terminal</h2>
 <p>A terminal is a text window where you type commands. You only need a few:</p>
@@ -185,9 +186,9 @@ PAGES = {
 └── SHA-256 checksum      separate .sha256 file next to the ZIP</code></pre>
 <p>You will also receive a separate checksum file. Keep it next to the ZIP; it proves the download was not corrupted.</p>
 <div class="table-scroll"><table class="compare-table"><thead><tr><th>Edition</th><th>Licence behaviour</th><th>Best for</th></tr></thead><tbody>
-<tr><td><code>dakidarts</code></td><td>LicenseHub activation in production</td><td>Buyers who purchased from Dakidarts®</td></tr>
-<tr><td><code>codester</code></td><td>No licence calls, no activation screen</td><td>Buyers who purchased from Codester</td></tr>
-<tr><td><code>demo</code></td><td>Public writes blocked by middleware</td><td>A hosted showcase of the product</td></tr>
+<tr><td><code>dakidarts</code></td><td>LicenseHub is always enforced</td><td>Buyers who purchased from Dakidarts®</td></tr>
+<tr><td><code>codester</code></td><td>No RepCar LicenseHub; Codester marketplace licence applies</td><td>Buyers who purchased from Codester</td></tr>
+<tr><td><code>REPCAR_DEMO_MODE=1</code></td><td>Public writes blocked by middleware; not a buyer edition</td><td>A hosted showcase or staging copy</td></tr>
 </tbody></table></div>
 
 <h2 id="verify">2. Verify the download (recommended)</h2>
@@ -299,7 +300,7 @@ python manage.py collectstatic --noinput</code></pre>
 <tr><td>DisallowedHost</td><td>Add the host you are using to <code>DJANGO_ALLOWED_HOSTS</code> (no <code>https://</code>).</td></tr>
 <tr><td>CSRF verification failed</td><td>Add the full origin to <code>DJANGO_CSRF_TRUSTED_ORIGINS</code>, including scheme and port.</td></tr>
 <tr><td>Static files look broken</td><td>Run <code>python manage.py collectstatic --noinput</code> and check that Nginx or WhiteNoise is serving <code>staticfiles/</code>.</td></tr>
-<tr><td>Licence screen on every page</td><td>You are running Dakidarts® with enforcement on. Activate LicenseHub, or set <code>REPCAR_LICENSE_ENFORCED=0</code> for local work.</td></tr>
+<tr><td>Licence screen on every page</td><td>You are running Dakidarts®. Activate LicenseHub with the key from your purchase. There is no environment switch to disable enforcement; contact support if activation fails.</td></tr>
 <tr><td>Changes do not appear</td><td>The Content Studio saves a draft. Click <strong>Publish</strong> for public pages. Hard-refresh the browser if CSS changed.</td></tr>
 </tbody></table></div>
 """),
@@ -412,25 +413,28 @@ https://your-domain.com/accounts/apple/login/callback/</code></pre>
 <tr><td>Assuming seed data is production content</td><td>Replace or delete every demo record listed above.</td></tr>
 </tbody></table></div>
 """),
-    "editions.html": ("Editions", "Dakidarts®, Codester and demo: what changes for the buyer.", """
-<h1>Editions: Dakidarts®, Codester and demo</h1>
-<p class="lead">RepCar ships as one product in three packages. Every public page, the Content Studio, the workshop, commerce, payments, marketing and support work the same way. The difference is how the package handles licensing and public writes.</p>
-<div class="table-scroll"><table class="compare-table"><thead><tr><th>Everyday use</th><th>Dakidarts®</th><th>Codester</th><th>Demo</th></tr></thead><tbody>
-<tr><td>Where it is sold</td><td>dakidarts.com</td><td>Codester</td><td>Hosted product showcase</td></tr>
-<tr><td>Licence key</td><td><i class="fa-solid fa-check yes"></i> One key per production site</td><td><i class="fa-solid fa-xmark no"></i> Not required</td><td><i class="fa-solid fa-xmark no"></i> Not required</td></tr>
-<tr><td>Public forms and checkout</td><td><i class="fa-solid fa-check yes"></i> Live</td><td><i class="fa-solid fa-check yes"></i> Live</td><td><i class="fa-solid fa-lock"></i> Blocked</td></tr>
-<tr><td>Content Studio saves</td><td><i class="fa-solid fa-check yes"></i> Allowed by role</td><td><i class="fa-solid fa-check yes"></i> Allowed by role</td><td><i class="fa-solid fa-lock"></i> Read-only preview</td></tr>
-<tr><td>Payments, email and sign-in providers</td><td>Included</td><td>Included</td><td>Shown but read-only</td></tr>
-<tr><td>Best for</td><td>Agency or client project with a licence</td><td>Client project without licence calls</td><td>Trying the product before purchase</td></tr>
+    "editions.html": ("Editions", "Dakidarts® and Codester: licensing, enforcement and demo mode.", """
+<h1>Editions: Dakidarts® and Codester</h1>
+<p class="lead">RepCar ships as two buyer editions. Every public page, the Content Studio, the workshop, commerce, payments, marketing and support work the same way. The difference is licensing. Demo mode is an environment flag for a hosted showcase, not a package you buy.</p>
+<div class="table-scroll"><table class="compare-table"><thead><tr><th>Everyday use</th><th>Dakidarts®</th><th>Codester</th></tr></thead><tbody>
+<tr><td>Where it is sold</td><td>dakidarts.com</td><td>Codester</td></tr>
+<tr><td>Licence key</td><td><i class="fa-solid fa-check yes"></i> One key per production site</td><td><i class="fa-solid fa-xmark no"></i> No RepCar key</td></tr>
+<tr><td>LicenseHub enforcement</td><td><i class="fa-solid fa-check yes"></i> Always on, cannot be disabled from <code>.env</code></td><td><i class="fa-solid fa-minus"></i> Not included</td></tr>
+<tr><td>Marketplace licence</td><td>Dakidarts® licence terms</td><td><i class="fa-solid fa-check yes"></i> Codester marketplace licence still applies</td></tr>
+<tr><td>Public forms and checkout</td><td><i class="fa-solid fa-check yes"></i> Live</td><td><i class="fa-solid fa-check yes"></i> Live</td></tr>
+<tr><td>Content Studio saves</td><td><i class="fa-solid fa-check yes"></i> Allowed by role</td><td><i class="fa-solid fa-check yes"></i> Allowed by role</td></tr>
+<tr><td>Payments, email and sign-in providers</td><td>Included</td><td>Included</td></tr>
+<tr><td>Best for</td><td>Agency or client project with a Dakidarts® licence</td><td>Buyers who purchased from Codester</td></tr>
 </tbody></table></div>
 
 <h2 id="dakidarts">Dakidarts®</h2>
-<p>Your purchase includes a licence key and access to the owner licence screen. Activate once on the final domain, then run the business normally. The key protects the installation; it does not limit any product feature.</p>
+<p>Your purchase includes a licence key and access to the owner licence screen. Activate once on the final domain, then run the business normally. LicenseHub is <strong>always enforced</strong> in this edition; it is not an optional setting.</p>
+<div class="callout callout--warn"><i class="fa-solid fa-lock"></i><div><strong>One licence, one installation.</strong> The edition marker is baked into the archive. There is no <code>.env</code> switch to disable LicenseHub or turn a Dakidarts® build into Codester. Using one key on multiple sites breaches the licence and will fail the installation or domain check.</div></div>
 <ul class="check-list">
 <li><i class="fa-solid fa-check"></i><span><strong>Every feature included.</strong> Pages, workshop, shop, invoices, payments, marketing, support, six languages and the staff console.</span></li>
 <li><i class="fa-solid fa-check"></i><span><strong>Rebrand without code.</strong> Change the name, logo, favicon, contact details, colours, fonts, navigation and every public page from the console.</span></li>
 <li><i class="fa-solid fa-check"></i><span><strong>Role-based staff access.</strong> Owners manage the licence and business settings; advisors and technicians get the workspace they need.</span></li>
-<li><i class="fa-solid fa-check"></i><span><strong>Protected domain.</strong> The licence is checked against the installation and the public domain after activation.</span></li>
+<li><i class="fa-solid fa-check"></i><span><strong>Protected installation.</strong> The licence is checked against the installation fingerprint and the public domain after activation.</span></li>
 </ul>
 <ol>
 <li>Publish the site on its final HTTPS domain.</li>
@@ -441,22 +445,24 @@ https://your-domain.com/accounts/apple/login/callback/</code></pre>
 <p>Read <a href="licensing.html">Your licence and edition</a> for the activation steps.</p>
 
 <h2 id="codester">Codester</h2>
-<p>Codester packages install without a licence key. There is no activation screen or licence call. The Content Studio, staff console, workshop, shop, payments, marketing, support, analytics and six languages are all included.</p>
-<div class="callout"><i class="fa-solid fa-circle-info"></i><div><strong>Codester buyers:</strong> ignore the Licence tab. You do not need a key, and you do not need to change any files to start.</div></div>
+<p>Codester packages skip our LicenseHub. There is no activation screen and no outbound licence request. The Content Studio, staff console, workshop, shop, payments, marketing, support, analytics and six languages are all included.</p>
+<p>The Codester marketplace licence still applies to the download and to each site you build with it. Our code does not enforce that marketplace term; it is a legal obligation between you, Codester and the original seller.</p>
+<div class="callout"><i class="fa-solid fa-circle-info"></i><div><strong>Codester buyers:</strong> ignore the Licence tab. You do not need a RepCar key, and you do not need to change any files to start.</div></div>
 
-<h2 id="demo">Demo</h2>
-<p>The demo package is a public showcase. Visitors can browse, sign in with a sample account and explore the editor, but saving, publishing, booking, ordering and settings changes are blocked. Use a separate database and never place real customer data in a demo.</p>
+<h2 id="demo-mode">Demo mode is an environment, not an edition</h2>
+<p>Buyers receive Dakidarts® or Codester. The hosted showcase uses <code>REPCAR_DEMO_MODE=1</code> with a separate database so visitors can explore without creating real records. Demo mode blocks public writes through middleware; it is not a package you choose or receive.</p>
+<p>If you run a staging copy, demo mode is a useful safety switch. It is not a way to avoid licensing: a Dakidarts® staging site still needs a valid licence, and a Codester staging site remains under the Codester marketplace licence.</p>
 
-<h2 id="check">Which package do I have?</h2>
-<p>The archive name and the <strong>Space → Settings → Distribution</strong> tab both show the package. If the name is <code>repcar-dakidarts</code>, use the licence screen. If it is <code>repcar-codester</code>, there is nothing to activate. A <code>repcar-demo</code> package is read-only by design.</p>
+<h2 id="check">Which archive do I have?</h2>
+<p>The archive name and the <strong>Space → Settings → Distribution</strong> tab both show the edition. If the name is <code>repcar-dakidarts</code>, use the licence screen. If it is <code>repcar-codester</code>, there is nothing to activate with us. There is no demo archive sold to buyers.</p>
 
-<h2 id="switch">Can I change package later?</h2>
-<p>Your purchase determines the package. Moving between Dakidarts® and Codester is a commercial change, not a setting to flip on a live site. Contact support before replacing files or changing the package, and always take a database and media backup first. A package copy contains different licensing behaviour and must not be pasted over another package.</p>
+<h2 id="switch">Can I change edition later?</h2>
+<p>Your purchase determines the edition. Moving between Dakidarts® and Codester is a commercial change, not a setting to flip on a live site. Contact support before replacing files or changing the edition, and always take a database and media backup first. The edition marker is baked into the package and must not be pasted over another package.</p>
 
 <h2 id="updates">Updates and upgrades</h2>
 <ol>
 <li>Back up the database, <code>.env</code> and <code>media/</code>.</li>
-<li>Download the update for the same package and verify its checksum.</li>
+<li>Download the update for the same edition and verify its checksum.</li>
 <li>Extract it beside the live site, then copy the new code over the old code while keeping the environment file, database and media.</li>
 <li>Install the updated dependencies, run the database migrations and collect static files.</li>
 <li>Restart the application and check the public home page, sign-in, Content Studio, checkout and one payment webhook.</li>
@@ -593,12 +599,16 @@ https://your-domain.com/accounts/apple/login/callback/</code></pre>
 <tr><td>Email</td><td>SMTP/API provider, test connection.</td></tr>
 <tr><td>Payments</td><td>Stripe/PayPal/Flutterwave credentials, modes and webhook secrets.</td></tr>
 <tr><td>Sign-in</td><td>Google/GitHub/LinkedIn/Apple OAuth credentials.</td></tr>
-<tr><td>SEO</td><td>Default metadata and analytics IDs.</td></tr>
+<tr><td>SEO</td><td>Default metadata and verification.</td></tr>
+<tr><td>Privacy</td><td>Analytics IDs, cookie banner copy and consent behaviour.</td></tr>
 <tr><td>License</td><td>Dakidarts® LicenseHub status.</td></tr>
 <tr><td>Distribution</td><td>Edition and storage summary.</td></tr>
 </tbody></table>
 <h2>Analytics</h2>
-<p>First-party page views, unique visitors, conversion, revenue, bookings, devices, top pages, referrers, searches, services and products. No third-party script is required.</p>
+<p>First-party page views, unique visitors, conversion, revenue, bookings, devices, top pages, referrers, searches, clicked result pages, services and products. No third-party script is required.</p>
+<p>Owners and admins can freeze the current range as a saved report snapshot, download it as JSON and delete old snapshots. Snapshots store the overview, series and top tables so month-end figures do not change when older rows are archived.</p>
+<h2>Notification templates</h2>
+<p>Space → Notification templates edits the titles and bodies used by order, payment, booking and support notifications. Templates are matched by key, so a buyer can change the wording without touching code. Unknown placeholders render blank; an inactive or missing template falls back to the built-in message.</p>
 <h2>Theme</h2>
 <p>The console theme toggle stores <code>repcar-console-theme</code>. All components must be checked in light and dark mode. No decorative dots, pulsing indicators, one-corner borders or gradients.</p>
 """),
@@ -706,14 +716,23 @@ metadata[intent] = PAY-...</code></pre>
 </tbody></table>
 <p>Secrets are encrypted. The settings screen tests SMTP by opening a connection. Marketing mail always includes an unsubscribe link and respects suppression.</p>
 """),
-    "licensing.html": ("Licensing", "Dakidarts® LicenseHub, Codester and the read-only demo.", """
+    "licensing.html": ("Licensing", "Dakidarts® LicenseHub, Codester marketplace licensing and demo mode.", """
 <h1>Your licence and edition</h1>
-<p class="lead">Thank you for choosing RepCar. Your purchase includes a complete workshop platform, a visual page editor and a staff console. This page explains the two buyer editions, how to activate a Dakidarts® licence and what your team can change without writing code.</p>
-<div class="table-scroll"><table><thead><tr><th>Edition</th><th>Best for</th><th>Licence key</th><th>Same product features</th></tr></thead><tbody>
+<p class="lead">Thank you for choosing RepCar. Your purchase includes a complete workshop platform, a visual page editor and a staff console. This page explains the two buyer editions, how Dakidarts® enforcement works and what your team can change without writing code.</p>
+<div class="table-scroll"><table><thead><tr><th>Edition</th><th>Best for</th><th>LicenseHub key</th><th>Same product features</th></tr></thead><tbody>
 <tr><td><strong>Dakidarts®</strong></td><td>Buyers who purchased from dakidarts.com</td><td>Yes, enter it once in the console</td><td>Yes</td></tr>
-<tr><td><strong>Codester</strong></td><td>Buyers who purchased from Codester</td><td>No key required</td><td>Yes</td></tr>
-<tr><td><strong>Demo</strong></td><td>Public product showcase</td><td>No key</td><td>Read-only demonstration</td></tr>
+<tr><td><strong>Codester</strong></td><td>Buyers who purchased from Codester</td><td>No RepCar key; Codester marketplace licence applies</td><td>Yes</td></tr>
 </tbody></table></div>
+
+<h2 id="enforcement">How Dakidarts® enforcement works</h2>
+<p>LicenseHub is always enforced in the Dakidarts® edition. The edition marker is baked into the archive, and there is no environment variable that disables enforcement or switches the build to Codester. A valid licence is checked against the installation fingerprint and the public domain.</p>
+<ul>
+<li><strong>Activation</strong> binds the key to this installation and domain.</li>
+<li><strong>Revalidation</strong> checks the licence on a schedule and allows a short offline grace window.</li>
+<li><strong>Lock screen</strong> replaces the public site and redirects staff to the licence screen until the licence is valid.</li>
+<li><strong>One key per production site.</strong> Using one purchase on multiple domains breaches the licence and fails the domain check.</li>
+</ul>
+<div class="callout callout--warn"><i class="fa-solid fa-lock"></i><div><strong>No buyer bypass.</strong> There is no edition switch or enforcement toggle in <code>.env</code>. Those do not exist in a Dakidarts® package. If you need a development copy, use the edition and licence terms that came with your purchase.</div></div>
 
 <h2 id="benefits">What your Dakidarts® licence gives you</h2>
 <p>The licence adds activation and installation protection. It does <strong>not</strong> remove features. Everything below is included and works end to end:</p>
@@ -734,7 +753,8 @@ metadata[intent] = PAY-...</code></pre>
 <tr><td>Settings → Contact</td><td>Phone, email, address, map, opening hours</td></tr>
 <tr><td>Settings → Social</td><td>Topbar and footer profile links</td></tr>
 <tr><td>Settings → Commerce</td><td>Tax, stock rules, booking rules and feature flags</td></tr>
-<tr><td>Settings → SEO</td><td>Default title, description, social image and analytics IDs</td></tr>
+<tr><td>Settings → SEO</td><td>Default title, description and verification</td></tr>
+<tr><td>Settings → Privacy</td><td>Analytics IDs, cookie banner copy and consent behaviour</td></tr>
 <tr><td>Content Studio</td><td>Every page, section, navigation menu, SEO block, page CSS and per-language content</td></tr>
 <tr><td>Space lists</td><td>Services, projects, journal posts, products, team, reviews, FAQs, pricing, orders, bookings and invoices</td></tr>
 </tbody></table></div>
@@ -752,12 +772,12 @@ metadata[intent] = PAY-...</code></pre>
 <div class="callout callout--warn"><i class="fa-solid fa-key"></i><div><strong>Changing domain?</strong> Activate on the final domain. If you move the site, update the licence in the console or contact Dakidarts® support. Do not share your key with another installation.</div></div>
 
 <h2 id="codester">If you bought Codester</h2>
-<p>The Codester edition does not ask for a key. There is no activation screen or licence request. The editor, workshop, shop, payments, marketing, support and console are the same product features.</p>
-<p>You can ignore the Licence tab and the activation steps above. Your download is ready after installation and seeding.</p>
+<p>The Codester edition does not use our LicenseHub. There is no activation screen and no outbound licence request. The editor, workshop, shop, payments, marketing, support and console are the same product features.</p>
+<p>The Codester marketplace licence still applies to the download and to each site you build with it. Our code does not enforce that marketplace term; it is a legal obligation between you, Codester and the original seller.</p>
 
-<h2 id="demo">If you are using the demo</h2>
-<p>The public demo is read-only. You can browse the site, sign in with the demo accounts and explore the editor, but saving, publishing, booking, ordering and settings changes are blocked. It exists to evaluate the product, not to run a business.</p>
-<p>To go live, install the edition you purchased and use a fresh database. Never copy demo data into a real customer site without reviewing it.</p>
+<h2 id="demo-mode">Demo mode is an environment flag</h2>
+<p><code>REPCAR_DEMO_MODE=1</code> makes a hosted showcase read-only. Visitors can browse, sign in with sample accounts and explore the editor, but saving, publishing, booking, ordering and settings changes are blocked. Use a separate database and never place real customer data in a demo.</p>
+<p>Demo mode is not a buyer edition. Buyers receive Dakidarts® or Codester. A Dakidarts® demo still requires a valid licence; a Codester demo remains under the Codester marketplace licence.</p>
 
 <h2 id="care">Caring for your installation</h2>
 <ul>
@@ -892,8 +912,7 @@ DJANGO_ALLOWED_HOSTS=shop.example.com
 DJANGO_CSRF_TRUSTED_ORIGINS=https://shop.example.com
 DJANGO_TIMEZONE=America/New_York
 
-REPCAR_EDITION=codester
-REPCAR_LICENSE_ENFORCED=0
+# The edition is baked into the archive. Do not add an edition override.
 REPCAR_DEMO_MODE=0
 
 POSTGRES_DB=repcar
@@ -1167,6 +1186,7 @@ sudo systemctl restart repcar</code></pre>
     <figure class="shot-card"><img src="assets/screens/product.jpg" alt="RepCar product detail" loading="lazy"><figcaption><strong>Product detail</strong><span>Gallery, fitment, specs, stock and add-to-cart.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/booking.jpg" alt="RepCar booking" loading="lazy"><figcaption><strong>Booking</strong><span>Vehicle, service, slot and contact request.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/contact.jpg" alt="RepCar contact page" loading="lazy"><figcaption><strong>Contact</strong><span>Message form, hours, map and direct channels.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/cookie-consent.jpg" alt="RepCar cookie consent banner" loading="lazy"><figcaption><strong>Cookie consent</strong><span>Optional analytics and advertising stay blocked until a visitor chooses.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/team.jpg" alt="RepCar team page" loading="lazy"><figcaption><strong>Team</strong><span>Technicians, specialties and certifications.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/pricing.jpg" alt="RepCar pricing page" loading="lazy"><figcaption><strong>Pricing</strong><span>Service plans and comparison bands.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/faq.jpg" alt="RepCar FAQ page" loading="lazy"><figcaption><strong>FAQ</strong><span>Grouped questions with accessible disclosures.</span></figcaption></figure>
@@ -1197,7 +1217,10 @@ sudo systemctl restart repcar</code></pre>
     <figure class="shot-card"><img src="assets/screens/order.jpg" alt="RepCar order detail" loading="lazy"><figcaption><strong>Order detail</strong><span>Line items, payment, fulfilment and events.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/products.jpg" alt="RepCar product list" loading="lazy"><figcaption><strong>Products</strong><span>Thumbnails, stock, price and filters.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/analytics.jpg" alt="RepCar analytics" loading="lazy"><figcaption><strong>Analytics</strong><span>First-party traffic, revenue and bookings.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/analytics-reports.jpg" alt="RepCar analytics saved reports and search clicks" loading="lazy"><figcaption><strong>Reports &amp; search clicks</strong><span>Frozen snapshots, downloadable JSON and the result pages visitors open.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/settings.jpg" alt="RepCar settings" loading="lazy"><figcaption><strong>Settings</strong><span>Brand, theme, contact, payments and auth.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/settings-privacy.jpg" alt="RepCar privacy and consent settings" loading="lazy"><figcaption><strong>Privacy settings</strong><span>Analytics IDs, cookie banner copy and consent behaviour.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/notification-templates.jpg" alt="RepCar notification templates" loading="lazy"><figcaption><strong>Notification templates</strong><span>Editable titles and bodies for order, payment, booking and support notices.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/support.jpg" alt="RepCar support inbox" loading="lazy"><figcaption><strong>Support</strong><span>Tickets, messages and website chat.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/payments.jpg" alt="RepCar payment ledger" loading="lazy"><figcaption><strong>Payments</strong><span>Intents, charges, refunds and signed webhooks.</span></figcaption></figure>
   </div>
@@ -1211,6 +1234,8 @@ sudo systemctl restart repcar</code></pre>
     <figure class="shot-card"><img src="assets/screens/signup.jpg" alt="RepCar create account" loading="lazy"><figcaption><strong>Create account</strong><span>Real validation, terms and marketing opt-in.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/account.jpg" alt="RepCar customer account home" loading="lazy"><figcaption><strong>Account home</strong><span>Appointments, balance, orders, reminders and support.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/vehicle-history.jpg" alt="RepCar customer vehicle history" loading="lazy"><figcaption><strong>Vehicle history</strong><span>Health checks, reminders, job cards and bookings.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/payment-methods.jpg" alt="RepCar saved payment methods" loading="lazy"><figcaption><strong>Saved cards</strong><span>Stripe-backed cards, default choice and remote detach.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/account-privacy.jpg" alt="RepCar account privacy controls" loading="lazy"><figcaption><strong>Privacy controls</strong><span>Data export, consent choices and account closure.</span></figcaption></figure>
   </div>
 </div>
 """),
@@ -1334,8 +1359,8 @@ def landing() -> str:
   <div class="section-head"><span class="eyebrow">Editions</span><h2>Buy the edition that matches the licence.</h2><p>The product is the same. The runtime behaviour around licensing is not. Pick the archive you purchased and follow its guide.</p></div>
   <div class="edition-grid">
     <article class="edition-card edition-card--featured"><span class="edition-tag"><i class="fa-solid fa-key"></i> Dakidarts®</span><h3>Licence enforced</h3><p>Sold on dakidarts.com. LicenseHub activation binds the installation to the domain in production.</p><ul><li><i class="fa-solid fa-check"></i> Activation and certificate verification</li><li><i class="fa-solid fa-check"></i> Public 402 screen until valid</li><li><i class="fa-solid fa-check"></i> Same features and updates</li></ul><a class="btn btn-primary" href="editions.html">Compare editions</a></article>
-    <article class="edition-card"><span class="edition-tag"><i class="fa-solid fa-bag-shopping"></i> Codester</span><h3>No licence calls</h3><p>Sold on Codester. The middleware returns immediately; there is no activation screen or outbound licence request.</p><ul><li><i class="fa-solid fa-check"></i> No key required</li><li><i class="fa-solid fa-check"></i> Identical product features</li><li><i class="fa-solid fa-check"></i> Offline-friendly deployment</li></ul><a class="btn btn-outline" href="editions.html#codester">Codester details</a></article>
-    <article class="edition-card"><span class="edition-tag"><i class="fa-solid fa-flask"></i> Demo</span><h3>Read-only showcase</h3><p>For a public product demo. Visitors can browse and explore, but every write path is blocked by middleware.</p><ul><li><i class="fa-solid fa-check"></i> No real customer data</li><li><i class="fa-solid fa-check"></i> Safe for public traffic</li><li><i class="fa-solid fa-check"></i> Separate demo notice</li></ul><a class="btn btn-outline" href="editions.html#demo">Demo details</a></article>
+    <article class="edition-card"><span class="edition-tag"><i class="fa-solid fa-bag-shopping"></i> Codester</span><h3>Marketplace licensed</h3><p>Sold on Codester. Our LicenseHub returns immediately, but the Codester marketplace licence still applies to the download and each site.</p><ul><li><i class="fa-solid fa-check"></i> No RepCar key</li><li><i class="fa-solid fa-check"></i> Identical product features</li><li><i class="fa-solid fa-check"></i> Codester marketplace terms</li></ul><a class="btn btn-outline" href="editions.html#codester">Codester details</a></article>
+    <article class="edition-card"><span class="edition-tag"><i class="fa-solid fa-flask"></i> Demo mode</span><h3>Environment flag</h3><p>Set <code>REPCAR_DEMO_MODE=1</code> on a separate database for a read-only showcase. It is not a buyer edition.</p><ul><li><i class="fa-solid fa-check"></i> No real customer data</li><li><i class="fa-solid fa-check"></i> Safe for public traffic</li><li><i class="fa-solid fa-check"></i> Works on staging copies</li></ul><a class="btn btn-outline" href="editions.html#demo-mode">Demo mode details</a></article>
   </div>
 </div></section>
 

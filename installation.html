@@ -35,7 +35,7 @@
   <main class="docs-main"><article>
 <h1>Local installation</h1>
 <p class="lead">This guide starts with the ZIP file a buyer downloads. You do not need to be a Django expert to get RepCar running locally. Follow the steps in order and copy one command block at a time.</p>
-<div class="callout"><i class="fa-solid fa-circle-info"></i><div><strong>Which edition did you buy?</strong> The archive name tells you. <code>repcar-dakidarts</code> uses LicenseHub in production. <code>repcar-codester</code> has no licence enforcement. <code>repcar-demo</code> is read-only. The local steps are otherwise identical. See <a href="editions.html">Editions</a> for the full comparison.</div></div>
+<div class="callout"><i class="fa-solid fa-circle-info"></i><div><strong>Which edition did you buy?</strong> The archive name tells you. <code>repcar-dakidarts</code> always enforces LicenseHub. <code>repcar-codester</code> skips our LicenseHub but remains under the Codester marketplace licence. Demo mode is an environment flag, not a package you receive. See <a href="editions.html">Editions</a> for the full comparison.</div></div>
 
 <h2 id="terminal">If you have never used a terminal</h2>
 <p>A terminal is a text window where you type commands. You only need a few:</p>
@@ -62,9 +62,9 @@
 └── SHA-256 checksum      separate .sha256 file next to the ZIP</code></pre>
 <p>You will also receive a separate checksum file. Keep it next to the ZIP; it proves the download was not corrupted.</p>
 <div class="table-scroll"><table class="compare-table"><thead><tr><th>Edition</th><th>Licence behaviour</th><th>Best for</th></tr></thead><tbody>
-<tr><td><code>dakidarts</code></td><td>LicenseHub activation in production</td><td>Buyers who purchased from Dakidarts®</td></tr>
-<tr><td><code>codester</code></td><td>No licence calls, no activation screen</td><td>Buyers who purchased from Codester</td></tr>
-<tr><td><code>demo</code></td><td>Public writes blocked by middleware</td><td>A hosted showcase of the product</td></tr>
+<tr><td><code>dakidarts</code></td><td>LicenseHub is always enforced</td><td>Buyers who purchased from Dakidarts®</td></tr>
+<tr><td><code>codester</code></td><td>No RepCar LicenseHub; Codester marketplace licence applies</td><td>Buyers who purchased from Codester</td></tr>
+<tr><td><code>REPCAR_DEMO_MODE=1</code></td><td>Public writes blocked by middleware; not a buyer edition</td><td>A hosted showcase or staging copy</td></tr>
 </tbody></table></div>
 
 <h2 id="verify">2. Verify the download (recommended)</h2>
@@ -176,7 +176,7 @@ python manage.py collectstatic --noinput</code></pre>
 <tr><td>DisallowedHost</td><td>Add the host you are using to <code>DJANGO_ALLOWED_HOSTS</code> (no <code>https://</code>).</td></tr>
 <tr><td>CSRF verification failed</td><td>Add the full origin to <code>DJANGO_CSRF_TRUSTED_ORIGINS</code>, including scheme and port.</td></tr>
 <tr><td>Static files look broken</td><td>Run <code>python manage.py collectstatic --noinput</code> and check that Nginx or WhiteNoise is serving <code>staticfiles/</code>.</td></tr>
-<tr><td>Licence screen on every page</td><td>You are running Dakidarts® with enforcement on. Activate LicenseHub, or set <code>REPCAR_LICENSE_ENFORCED=0</code> for local work.</td></tr>
+<tr><td>Licence screen on every page</td><td>You are running Dakidarts®. Activate LicenseHub with the key from your purchase. There is no environment switch to disable enforcement; contact support if activation fails.</td></tr>
 <tr><td>Changes do not appear</td><td>The Content Studio saves a draft. Click <strong>Publish</strong> for public pages. Hard-refresh the browser if CSS changed.</td></tr>
 </tbody></table></div>
 </article></main>

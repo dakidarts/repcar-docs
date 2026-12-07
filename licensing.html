@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Licensing — RepCar documentation</title>
-<meta name="description" content="Dakidarts® LicenseHub, Codester and the read-only demo.">
+<meta name="description" content="Dakidarts® LicenseHub, Codester marketplace licensing and demo mode.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://repcar.dakidarts.com/licensing.html">
-<meta property="og:title" content="Licensing — RepCar"><meta property="og:description" content="Dakidarts® LicenseHub, Codester and the read-only demo.">
+<meta property="og:title" content="Licensing — RepCar"><meta property="og:description" content="Dakidarts® LicenseHub, Codester marketplace licensing and demo mode.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://repcar.dakidarts.com/licensing.html">
 <meta name="theme-color" content="#0b2154">
 <link rel="icon" href="assets/favicon.svg">
@@ -34,12 +34,21 @@
   </aside>
   <main class="docs-main"><article>
 <h1>Your licence and edition</h1>
-<p class="lead">Thank you for choosing RepCar. Your purchase includes a complete workshop platform, a visual page editor and a staff console. This page explains the two buyer editions, how to activate a Dakidarts® licence and what your team can change without writing code.</p>
-<div class="table-scroll"><table><thead><tr><th>Edition</th><th>Best for</th><th>Licence key</th><th>Same product features</th></tr></thead><tbody>
+<p class="lead">Thank you for choosing RepCar. Your purchase includes a complete workshop platform, a visual page editor and a staff console. This page explains the two buyer editions, how Dakidarts® enforcement works and what your team can change without writing code.</p>
+<div class="table-scroll"><table><thead><tr><th>Edition</th><th>Best for</th><th>LicenseHub key</th><th>Same product features</th></tr></thead><tbody>
 <tr><td><strong>Dakidarts®</strong></td><td>Buyers who purchased from dakidarts.com</td><td>Yes, enter it once in the console</td><td>Yes</td></tr>
-<tr><td><strong>Codester</strong></td><td>Buyers who purchased from Codester</td><td>No key required</td><td>Yes</td></tr>
-<tr><td><strong>Demo</strong></td><td>Public product showcase</td><td>No key</td><td>Read-only demonstration</td></tr>
+<tr><td><strong>Codester</strong></td><td>Buyers who purchased from Codester</td><td>No RepCar key; Codester marketplace licence applies</td><td>Yes</td></tr>
 </tbody></table></div>
+
+<h2 id="enforcement">How Dakidarts® enforcement works</h2>
+<p>LicenseHub is always enforced in the Dakidarts® edition. The edition marker is baked into the archive, and there is no environment variable that disables enforcement or switches the build to Codester. A valid licence is checked against the installation fingerprint and the public domain.</p>
+<ul>
+<li><strong>Activation</strong> binds the key to this installation and domain.</li>
+<li><strong>Revalidation</strong> checks the licence on a schedule and allows a short offline grace window.</li>
+<li><strong>Lock screen</strong> replaces the public site and redirects staff to the licence screen until the licence is valid.</li>
+<li><strong>One key per production site.</strong> Using one purchase on multiple domains breaches the licence and fails the domain check.</li>
+</ul>
+<div class="callout callout--warn"><i class="fa-solid fa-lock"></i><div><strong>No buyer bypass.</strong> There is no edition switch or enforcement toggle in <code>.env</code>. Those do not exist in a Dakidarts® package. If you need a development copy, use the edition and licence terms that came with your purchase.</div></div>
 
 <h2 id="benefits">What your Dakidarts® licence gives you</h2>
 <p>The licence adds activation and installation protection. It does <strong>not</strong> remove features. Everything below is included and works end to end:</p>
@@ -60,7 +69,8 @@
 <tr><td>Settings → Contact</td><td>Phone, email, address, map, opening hours</td></tr>
 <tr><td>Settings → Social</td><td>Topbar and footer profile links</td></tr>
 <tr><td>Settings → Commerce</td><td>Tax, stock rules, booking rules and feature flags</td></tr>
-<tr><td>Settings → SEO</td><td>Default title, description, social image and analytics IDs</td></tr>
+<tr><td>Settings → SEO</td><td>Default title, description and verification</td></tr>
+<tr><td>Settings → Privacy</td><td>Analytics IDs, cookie banner copy and consent behaviour</td></tr>
 <tr><td>Content Studio</td><td>Every page, section, navigation menu, SEO block, page CSS and per-language content</td></tr>
 <tr><td>Space lists</td><td>Services, projects, journal posts, products, team, reviews, FAQs, pricing, orders, bookings and invoices</td></tr>
 </tbody></table></div>
@@ -78,12 +88,12 @@
 <div class="callout callout--warn"><i class="fa-solid fa-key"></i><div><strong>Changing domain?</strong> Activate on the final domain. If you move the site, update the licence in the console or contact Dakidarts® support. Do not share your key with another installation.</div></div>
 
 <h2 id="codester">If you bought Codester</h2>
-<p>The Codester edition does not ask for a key. There is no activation screen or licence request. The editor, workshop, shop, payments, marketing, support and console are the same product features.</p>
-<p>You can ignore the Licence tab and the activation steps above. Your download is ready after installation and seeding.</p>
+<p>The Codester edition does not use our LicenseHub. There is no activation screen and no outbound licence request. The editor, workshop, shop, payments, marketing, support and console are the same product features.</p>
+<p>The Codester marketplace licence still applies to the download and to each site you build with it. Our code does not enforce that marketplace term; it is a legal obligation between you, Codester and the original seller.</p>
 
-<h2 id="demo">If you are using the demo</h2>
-<p>The public demo is read-only. You can browse the site, sign in with the demo accounts and explore the editor, but saving, publishing, booking, ordering and settings changes are blocked. It exists to evaluate the product, not to run a business.</p>
-<p>To go live, install the edition you purchased and use a fresh database. Never copy demo data into a real customer site without reviewing it.</p>
+<h2 id="demo-mode">Demo mode is an environment flag</h2>
+<p><code>REPCAR_DEMO_MODE=1</code> makes a hosted showcase read-only. Visitors can browse, sign in with sample accounts and explore the editor, but saving, publishing, booking, ordering and settings changes are blocked. Use a separate database and never place real customer data in a demo.</p>
+<p>Demo mode is not a buyer edition. Buyers receive Dakidarts® or Codester. A Dakidarts® demo still requires a valid licence; a Codester demo remains under the Codester marketplace licence.</p>
 
 <h2 id="care">Caring for your installation</h2>
 <ul>

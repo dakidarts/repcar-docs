@@ -18,9 +18,9 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-inner">
-  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu"><i class="fa-solid fa-bars"></i></button>
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsSidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
-  <nav class="topnav" aria-label="Primary"><a href="overview.html" class="">Overview</a><a href="content-studio.html" class="">Content Studio</a><a href="payments.html" class="">Payments</a><a href="licensing.html" class="">Licensing</a><a href="deployment.html" class="">Deploy</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <nav class="topnav" id="primaryNav" aria-label="Primary"><a href="features.html" class="">Features</a><a href="installation.html" class="active">Install</a><a href="content-studio.html" class="">Content Studio</a><a href="editions.html" class="">Editions</a><a href="deployment.html" class="">Going live</a><a href="screenshots.html" class="">Screenshots</a></nav>
   <div class="top-actions">
     <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
     <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -28,49 +28,164 @@
   </div>
 </div></header>
 <main id="main"><div class="docs-layout">
-  <aside class="docs-sidebar" aria-label="Documentation">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation">
     <div class="docs-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search the manual…" aria-label="Search documentation" data-docs-search></div>
-    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="installation.html" class="active">Installation</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Distribution</a><a href="deployment.html" class="">Deployment</a><a href="i18n.html" class="">Internationalisation</a><a href="testing.html" class="">Testing</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
+    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="features.html" class="">Features</a><a href="installation.html" class="active">Installation</a><a href="first-site.html" class="">First site checklist</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="editions.html" class="">Editions</a><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Package contents</a><a href="deployment.html" class="">Going live</a><a href="i18n.html" class="">Languages</a><a href="testing.html" class="">Launch checklist</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
   </aside>
   <main class="docs-main"><article>
-<h1>Installation</h1>
-<p>The source checkout runs on Python 3.11–3.14. SQLite is fine for development; use PostgreSQL in production.</p>
-<h2>1. Create the environment</h2>
-<pre><code>python3.12 -m venv .venv
-.venv/bin/pip install -r requirements-dev.txt
-cp .env.example .env</code></pre>
-<p>Set a unique <code>DJANGO_SECRET_KEY</code> in <code>.env</code>. Leave <code>POSTGRES_DB</code> empty to use SQLite.</p>
-<h2>2. Migrate and seed</h2>
-<pre><code>.venv/bin/python manage.py migrate
-.venv/bin/python manage.py seed_repcar
-.venv/bin/python manage.py runserver</code></pre>
-<p><code>seed_repcar</code> is idempotent. It creates the brand settings, menus, pages, section layouts, services, projects, journal posts, products, team, reviews, FAQs, pricing, providers, demo users and sample activity.</p>
-<h2>3. Sign in</h2>
-<table><thead><tr><th>Role</th><th>Email</th><th>Password</th></tr></thead><tbody>
+<h1>Local installation</h1>
+<p class="lead">This guide starts with the ZIP file a buyer downloads. You do not need to be a Django expert to get RepCar running locally. Follow the steps in order and copy one command block at a time.</p>
+<div class="callout"><i class="fa-solid fa-circle-info"></i><div><strong>Which edition did you buy?</strong> The archive name tells you. <code>repcar-dakidarts</code> uses LicenseHub in production. <code>repcar-codester</code> has no licence enforcement. <code>repcar-demo</code> is read-only. The local steps are otherwise identical. See <a href="editions.html">Editions</a> for the full comparison.</div></div>
+
+<h2 id="terminal">If you have never used a terminal</h2>
+<p>A terminal is a text window where you type commands. You only need a few:</p>
+<div class="table-scroll"><table><thead><tr><th>Command</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>pwd</code></td><td>Prints the folder you are currently in.</td></tr>
+<tr><td><code>ls</code> (macOS/Linux) or <code>dir</code> (Windows)</td><td>Lists the files in the current folder.</td></tr>
+<tr><td><code>cd folder-name</code></td><td>Moves into a folder. <code>cd ..</code> moves up one level.</td></tr>
+<tr><td><code>python --version</code></td><td>Shows the Python version. If it fails, try <code>python3 --version</code>.</td></tr>
+</tbody></table></div>
+<p>Before running a command, check that <code>pwd</code> shows the project folder (the one containing <code>manage.py</code>). If a command prints “permission denied”, do not use <code>sudo</code> inside the project; fix the folder permissions or work in your home folder instead.</p>
+
+<h2 id="whats-in-the-archive">1. What is in the archive</h2>
+<pre><code>repcar-&lt;edition&gt;-1.0.0.zip
+├── .env.example          environment template
+├── manage.py             Django entry point
+├── config/               settings, URLs, edition marker
+├── apps/                 domain applications
+├── templates/            public, dashboard, studio and email HTML
+├── static/               design system, dashboard and vendor assets
+├── docs/                 engineering and handover notes
+├── deploy/               gunicorn, nginx and demo scripts
+├── requirements.txt      production dependencies
+├── distribution.json     edition, version and build metadata
+└── SHA-256 checksum      separate .sha256 file next to the ZIP</code></pre>
+<p>You will also receive a separate checksum file. Keep it next to the ZIP; it proves the download was not corrupted.</p>
+<div class="table-scroll"><table class="compare-table"><thead><tr><th>Edition</th><th>Licence behaviour</th><th>Best for</th></tr></thead><tbody>
+<tr><td><code>dakidarts</code></td><td>LicenseHub activation in production</td><td>Buyers who purchased from Dakidarts®</td></tr>
+<tr><td><code>codester</code></td><td>No licence calls, no activation screen</td><td>Buyers who purchased from Codester</td></tr>
+<tr><td><code>demo</code></td><td>Public writes blocked by middleware</td><td>A hosted showcase of the product</td></tr>
+</tbody></table></div>
+
+<h2 id="verify">2. Verify the download (recommended)</h2>
+<p>Open a terminal in the folder that contains the ZIP and the <code>.sha256</code> file.</p>
+<pre><code># macOS
+shasum -a 256 -c repcar-codester-1.0.0.zip.sha256
+
+# Linux
+sha256sum -c repcar-codester-1.0.0.zip.sha256
+
+# Windows PowerShell
+Get-FileHash .epcar-codester-1.0.0.zip -Algorithm SHA256</code></pre>
+<p>macOS and Linux print <code>OK</code>. On Windows, compare the printed hash with the first value inside the <code>.sha256</code> file. If they differ, download the archive again before continuing.</p>
+
+<h2 id="unzip">3. Unzip the project</h2>
+<pre><code>unzip repcar-codester-1.0.0.zip
+cd repcar-codester</code></pre>
+<p>On Windows, right-click the ZIP, choose <strong>Extract All</strong>, then open the extracted folder in PowerShell. Put the project in a normal folder such as <code>Documents/repcar</code>; avoid a path with unusual permissions.</p>
+
+<h2 id="python">4. Install Python</h2>
+<p>RepCar supports Python 3.11 to 3.14. Python 3.12 is the recommended version.</p>
+<ul>
+<li><strong>macOS:</strong> install from <a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org</a> or with Homebrew: <code>brew install python@3.12</code>.</li>
+<li><strong>Windows:</strong> install from python.org and tick <strong>Add Python to PATH</strong> during setup.</li>
+<li><strong>Ubuntu/Debian:</strong> <code>sudo apt install python3.12 python3.12-venv python3-pip</code>.</li>
+</ul>
+<p>Check the version before you continue:</p>
+<pre><code>python3 --version</code></pre>
+<p>On Windows the command is usually <code>python --version</code>.</p>
+
+<h2 id="venv">5. Create a virtual environment</h2>
+<p>A virtual environment keeps RepCar's packages separate from the rest of your computer. Create it once, then activate it whenever you work on the project.</p>
+<pre><code># macOS / Linux
+python3.12 -m venv .venv
+source .venv/bin/activate
+
+# Windows PowerShell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1</code></pre>
+<p>Your prompt should now start with <code>(.venv)</code>. If PowerShell blocks the script, run <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code> once, then try again.</p>
+
+<h2 id="dependencies">6. Install the dependencies</h2>
+<pre><code>python -m pip install --upgrade pip
+pip install -r requirements.txt</code></pre>
+<h2 id="env">7. Create your environment file</h2>
+<pre><code>cp .env.example .env</code></pre>
+<p>On Windows: <code>Copy-Item .env.example .env</code>. Open <code>.env</code> in a text editor and set at least these values:</p>
+<div class="table-scroll"><table><thead><tr><th>Variable</th><th>What to put there</th></tr></thead><tbody>
+<tr><td><code>DJANGO_SECRET_KEY</code></td><td>A long random string. Never reuse the example value or commit <code>.env</code>.</td></tr>
+<tr><td><code>DJANGO_DEBUG</code></td><td><code>1</code> locally. <code>0</code> on a public server.</td></tr>
+<tr><td><code>DJANGO_ALLOWED_HOSTS</code></td><td><code>localhost,127.0.0.1</code> locally; your domain in production.</td></tr>
+<tr><td><code>DJANGO_CSRF_TRUSTED_ORIGINS</code></td><td>Your full local or HTTPS origin, for example <code>http://127.0.0.1:8000</code>.</td></tr>
+<tr><td><code>POSTGRES_DB</code></td><td>Leave empty for SQLite. Fill it in for PostgreSQL (see below).</td></tr>
+</tbody></table></div>
+<div class="callout callout--warn"><i class="fa-solid fa-key"></i><div><strong>Generate a secret key.</strong> Run <code>python -c "import secrets; print(secrets.token_urlsafe(64))"</code> and paste the result. Do not publish it or reuse it between sites.</div></div>
+
+<h2 id="database">8. Choose a database</h2>
+<p><strong>Local development:</strong> leave <code>POSTGRES_DB</code> empty. RepCar uses <code>db.sqlite3</code>, which is created automatically. This is the easiest option for your first run.</p>
+<p><strong>PostgreSQL (recommended for production):</strong> create a database and user, then fill in the five <code>POSTGRES_*</code> values.</p>
+<pre><code>sudo -u postgres psql
+CREATE DATABASE repcar;
+CREATE USER repcar WITH ENCRYPTED PASSWORD 'change-this';
+GRANT ALL PRIVILEGES ON DATABASE repcar TO repcar;
+\q</code></pre>
+
+<h2 id="migrate">9. Create the tables and seed the demo</h2>
+<pre><code>python manage.py migrate
+python manage.py seed_repcar</code></pre>
+<p><code>migrate</code> creates the database structure. <code>seed_repcar</code> fills it with the demo brand, menus, pages, services, projects, journal posts, products, team, reviews, FAQs, pricing and demo users. It is idempotent: running it again updates the same records instead of duplicating them.</p>
+<div class="callout"><i class="fa-solid fa-seedling"></i><div><strong>Starting a real site?</strong> Seeded content is a starting point. Replace the demo copy, images, services, products and users before launch. The <a href="first-site.html">first-site checklist</a> walks through the order.</div></div>
+
+<h2 id="run">10. Start the development server</h2>
+<pre><code>python manage.py runserver</code></pre>
+<p>Open <a href="http://127.0.0.1:8000/">http://127.0.0.1:8000/</a>. The public site should load. The staff console is at <a href="http://127.0.0.1:8000/space/">/space/</a> and the editor at <a href="http://127.0.0.1:8000/space/studio/">/space/studio/</a>. Stop the server with <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+
+<h2 id="sign-in">11. Sign in and secure the accounts</h2>
+<div class="table-scroll"><table><thead><tr><th>Role</th><th>Email</th><th>Demo password</th></tr></thead><tbody>
 <tr><td>Owner</td><td><code>owner@repcar.test</code></td><td><code>RepCarDemo!2026</code></td></tr>
 <tr><td>Advisor</td><td><code>advisor@repcar.test</code></td><td><code>RepCarDemo!2026</code></td></tr>
+<tr><td>Technician</td><td><code>tech@repcar.test</code></td><td><code>RepCarDemo!2026</code></td></tr>
 <tr><td>Customer</td><td><code>customer@repcar.test</code></td><td><code>RepCarDemo!2026</code></td></tr>
-</tbody></table>
-<div class="callout callout--warn"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>Change these immediately.</strong> Demo accounts are seeded content, not production credentials.</div></div>
-<h2>4. Configure the buyer's brand</h2>
+</tbody></table></div>
+<p>Sign in as the owner, open the profile menu and change the password. Then open <strong>Space → Users</strong> and change or remove every demo account you do not need. These are public sample credentials; never leave them active on a real site.</p>
+
+<h2 id="first-hour">12. Your first hour</h2>
 <ol>
-<li>Space → Settings → General: name, legal name, domain, currency, timezone.</li>
-<li>Settings → Brand: logo lockup, mark, favicon, OG image, announcement.</li>
-<li>Settings → Theme: palette, font pair, radii.</li>
-<li>Settings → Contact: phone, email, address, hours.</li>
-<li>Settings → Social: real profiles.</li>
+<li><strong>Brand:</strong> Space → Settings → General and Brand. Set the real name, legal name, domain, phone, email, address, hours, logos and favicon.</li>
+<li><strong>Colours and fonts:</strong> Settings → Theme. Use the live preview and check both light and dark public themes.</li>
+<li><strong>Navigation:</strong> Content Studio → Navigation. Replace demo links and labels.</li>
+<li><strong>Pages:</strong> Content Studio. Edit the home page first, then About, Services, Contact and the legal pages.</li>
+<li><strong>Catalog:</strong> Space → Services and Products. Delete demo records that do not belong to the business.</li>
+<li><strong>Money:</strong> Settings → Payments. Add only the providers the business can actually accept. Add the webhook URL shown in the same screen.</li>
+<li><strong>Email:</strong> Settings → Email. Save credentials, run the connection test, then send a test newsletter to yourself.</li>
+<li><strong>Auth:</strong> Settings → Sign-in. Add Google/GitHub/LinkedIn/Apple credentials only if the callback URL matches the real domain.</li>
+<li><strong>SEO:</strong> Settings → SEO and each page's SEO tab. Set the domain, default title, description and social image.</li>
+<li><strong>Checks:</strong> run the commands below before inviting anyone.</li>
 </ol>
-<h2>5. Connect the money and messaging paths</h2>
-<p>Settings → Payments holds Stripe, PayPal and Flutterwave credentials. Settings → Email holds SMTP/API provider credentials. Settings → Sign-in holds Google, GitHub, LinkedIn and Apple OAuth apps. All secrets are write-only and encrypted at rest.</p>
-<h2>6. Collect static</h2>
-<pre><code>.venv/bin/python manage.py collectstatic --noinput</code></pre>
-<h2>Checks</h2>
-<pre><code>.venv/bin/python manage.py check
-.venv/bin/python manage.py makemigrations --check
-.venv/bin/pytest</code></pre>
+<pre><code>python manage.py check
+python manage.py collectstatic --noinput</code></pre>
+
+<h2 id="production-next">13. When you are ready for a server</h2>
+<p>Local development is not a public deployment. The next guide covers a Linux VPS, PostgreSQL, Gunicorn, Nginx, HTTPS, backups, media storage and webhook URLs:</p>
+<p><a class="btn btn-primary" href="deployment.html">Going-live guide <i class="fa-solid fa-arrow-right"></i></a> <a class="btn btn-outline" href="first-site.html">First-site checklist</a></p>
+
+<h2 id="troubleshooting">Common installation problems</h2>
+<div class="table-scroll"><table><thead><tr><th>Symptom</th><th>What to check</th></tr></thead><tbody>
+<tr><td><code>python: command not found</code></td><td>Python is not on PATH. Reinstall it and tick “Add Python to PATH”, or use <code>python3</code>.</td></tr>
+<tr><td><code>No module named django</code></td><td>The virtual environment is not active, or dependencies were installed outside it. Activate <code>.venv</code> and run <code>pip install -r requirements.txt</code> again.</td></tr>
+<tr><td>DisallowedHost</td><td>Add the host you are using to <code>DJANGO_ALLOWED_HOSTS</code> (no <code>https://</code>).</td></tr>
+<tr><td>CSRF verification failed</td><td>Add the full origin to <code>DJANGO_CSRF_TRUSTED_ORIGINS</code>, including scheme and port.</td></tr>
+<tr><td>Static files look broken</td><td>Run <code>python manage.py collectstatic --noinput</code> and check that Nginx or WhiteNoise is serving <code>staticfiles/</code>.</td></tr>
+<tr><td>Licence screen on every page</td><td>You are running Dakidarts® with enforcement on. Activate LicenseHub, or set <code>REPCAR_LICENSE_ENFORCED=0</code> for local work.</td></tr>
+<tr><td>Changes do not appear</td><td>The Content Studio saves a draft. Click <strong>Publish</strong> for public pages. Hard-refresh the browser if CSS changed.</td></tr>
+</tbody></table></div>
 </article></main>
 </div></main>
-<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Deploy</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a></span></div></footer>
+<dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightboxTitle">
+  <div class="lightbox__bar"><span class="lightbox__title" id="lightboxTitle">Screenshot</span><div class="lightbox__actions"><button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left"></i></button><button class="lightbox__btn" type="button" data-lightbox-next aria-label="Next screenshot"><i class="fa-solid fa-chevron-right"></i></button><button class="lightbox__btn" type="button" data-lightbox-close aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button></div></div>
+  <div class="lightbox__stage"><img data-lightbox-image src="" alt=""><p class="lightbox__caption" data-lightbox-caption></p></div>
+</dialog>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Going live</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span></div></footer>
 <script src="assets/docs.js"></script>
 </body>
 </html>

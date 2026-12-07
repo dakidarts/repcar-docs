@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First site checklist — RepCar documentation</title>
+<meta name="description" content="The order to replace demo content, connect providers and launch safely.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://repcar.dakidarts.com/first-site.html">
+<meta property="og:title" content="First site checklist — RepCar"><meta property="og:description" content="The order to replace demo content, connect providers and launch safely.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://repcar.dakidarts.com/first-site.html">
+<meta name="theme-color" content="#0b2154">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-inner">
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsSidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
+  <nav class="topnav" id="primaryNav" aria-label="Primary"><a href="features.html" class="">Features</a><a href="installation.html" class="">Install</a><a href="content-studio.html" class="">Content Studio</a><a href="editions.html" class="">Editions</a><a href="deployment.html" class="">Going live</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
+    <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    <a class="btn btn-sm btn-primary" href="https://dakidarts.com" target="_blank" rel="noopener">Buy</a>
+  </div>
+</div></header>
+<main id="main"><div class="docs-layout">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation">
+    <div class="docs-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search the manual…" aria-label="Search documentation" data-docs-search></div>
+    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="features.html" class="">Features</a><a href="installation.html" class="">Installation</a><a href="first-site.html" class="active">First site checklist</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="editions.html" class="">Editions</a><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Package contents</a><a href="deployment.html" class="">Going live</a><a href="i18n.html" class="">Languages</a><a href="testing.html" class="">Launch checklist</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
+  </aside>
+  <main class="docs-main"><article>
+<h1>First-site checklist</h1>
+<p class="lead">A repeatable launch order for a new RepCar install. The demo content is intentionally complete, so “changing the site” mostly means replacing and deleting the right records in the right order.</p>
+<div class="callout"><i class="fa-solid fa-list-check"></i><div><strong>Rule of thumb.</strong> Finish branding and navigation before content, finish content before payments, and test everything from a private browser window before launch.</div></div>
+
+<h2 id="before">1. Before you touch the console</h2>
+<ul>
+<li>Real brand name, legal name, tagline and one-sentence description.</li>
+<li>Logo lockup, square logo mark, favicon and a 1200×630 social image.</li>
+<li>Real phone, email, workshop address, opening hours and Google Maps URL.</li>
+<li>Real social profile URLs, or none. Do not publish placeholder links.</li>
+<li>Payment provider credentials (Stripe, PayPal or Flutterwave) and the business bank details behind them.</li>
+<li>SMTP or API credentials for the sending domain.</li>
+<li>A domain with DNS access and a server if going live.</li>
+</ul>
+
+<h2 id="brand">2. Brand and theme</h2>
+<div class="table-scroll"><table><thead><tr><th>Where</th><th>What to change</th><th>Check</th></tr></thead><tbody>
+<tr><td>Settings → General</td><td>Brand name, legal name, tagline, domain, currency, timezone, founded year</td><td>Footer, invoices, emails and page titles use the new name</td></tr>
+<tr><td>Settings → Brand</td><td>Header logo, square mark, favicon, OG image, announcement</td><td>Browser tab and social preview are correct</td></tr>
+<tr><td>Settings → Theme</td><td>Light and dark palette, fonts, radii, shadows, custom CSS</td><td>Buttons, links, header, footer and forms are readable in both modes</td></tr>
+<tr><td>Settings → Contact</td><td>Phone, email, address, hours, map</td><td>Topbar, footer, contact page and booking confirmation match</td></tr>
+<tr><td>Settings → Social</td><td>Topbar/footer profiles</td><td>Links open the real accounts</td></tr>
+<tr><td>Settings → SEO</td><td>Default title, description, social image, analytics IDs</td><td>No demo domain remains in metadata</td></tr>
+</tbody></table></div>
+
+<h2 id="navigation">3. Navigation and pages</h2>
+<ol>
+<li>Open <strong>Content Studio → Navigation</strong>. Rename, reorder and remove demo links.</li>
+<li>Delete pages the business does not need. Keep Terms, Privacy, Contact and the 404 page.</li>
+<li>Edit the home page section by section. Replace demo copy and images; keep the section structure that works.</li>
+<li>Open each template page (service, project, post, product, team) and confirm the sample resource fallback looks right.</li>
+<li>Publish each page. Saving alone does not change the public site.</li>
+<li>Open the site in a private window and click every nav item, footer link and button.</li>
+</ol>
+
+<h2 id="content">4. Replace demo records</h2>
+<div class="table-scroll"><table><thead><tr><th>Surface</th><th>Demo records to review</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Services</td><td>Ten services, categories and tags</td><td>Keep only services the workshop actually performs. Replace prices and durations.</td></tr>
+<tr><td>Projects</td><td>Six project case studies</td><td>Use real vehicles and photos with permission.</td></tr>
+<tr><td>Journal</td><td>Eight posts and taxonomy</td><td>Replace or delete. Check author names and dates.</td></tr>
+<tr><td>Shop</td><td>Eight products, categories and tags</td><td>Set real stock, SKU, weight and shipping rules.</td></tr>
+<tr><td>Team</td><td>Eight profiles</td><td>Use real names only with consent. Remove demo certifications.</td></tr>
+<tr><td>Reviews</td><td>Six testimonials</td><td>Use real, attributable reviews. Never invent ratings.</td></tr>
+<tr><td>FAQ and pricing</td><td>Demo questions and plans</td><td>Match the actual service policy.</td></tr>
+<tr><td>Users</td><td>Owner, advisor, technician, customer</td><td>Change passwords or delete accounts you do not need.</td></tr>
+</tbody></table></div>
+
+<h2 id="money">5. Payments and invoices</h2>
+<ol>
+<li>Open <strong>Settings → Payments</strong>. Enable one provider first.</li>
+<li>Paste the sandbox credentials and save. Secrets are encrypted and shown only as stored.</li>
+<li>Add the webhook endpoint displayed on the same screen in the provider dashboard.</li>
+<li>Create a test product or invoice and complete a sandbox payment.</li>
+<li>Confirm the order becomes paid, a transaction row appears and staff/customer notifications are created.</li>
+<li>Switch to live credentials only after the sandbox round trip works.</li>
+<li>Open an invoice public link in a private window and pay the balance.</li>
+</ol>
+<p>Provider-specific endpoints and signature rules are in <a href="payments.html">Payments</a>.</p>
+
+<h2 id="email">6. Email and newsletter</h2>
+<ol>
+<li>Settings → Email: choose SMTP or an API provider, save and run the connection test.</li>
+<li>Set a real from name, from address and reply-to on the business domain.</li>
+<li>Add SPF, DKIM and DMARC records for the sending domain.</li>
+<li>Subscribe with a real address, click the confirmation link and confirm the subscriber row.</li>
+<li>Open Email Studio, edit the welcome template and send a campaign to a small internal list.</li>
+<li>Check open and click tracking, then unsubscribe and confirm the suppression row.</li>
+</ol>
+
+<h2 id="auth">7. Sign-in providers</h2>
+<p>Only configured providers appear on the login page. For each provider, create an OAuth app and use the exact callback URL:</p>
+<pre><code>https://your-domain.com/accounts/google/login/callback/
+https://your-domain.com/accounts/github/login/callback/
+https://your-domain.com/accounts/linkedin_oauth2/login/callback/
+https://your-domain.com/accounts/apple/login/callback/</code></pre>
+<p>Test each button from a private window. If a provider is not needed, leave it unconfigured; do not publish a broken button.</p>
+
+<h2 id="legal">8. Legal and trust pages</h2>
+<ul>
+<li>Replace Terms and Privacy with the business's real policies.</li>
+<li>Add company registration, VAT/tax or licence details where required.</li>
+<li>Check the cookie/analytics statement against what the site actually loads.</li>
+<li>Add real warranty, cancellation and returns language to service and shop pages.</li>
+</ul>
+
+<h2 id="launch">9. Launch gate</h2>
+<ul>
+<li>Every public page returns 200 and has a unique title and description.</li>
+<li>No demo credentials, demo domain, placeholder phone number or lorem ipsum remains.</li>
+<li>Contact, booking, newsletter, chat and review forms create real records.</li>
+<li>Checkout works in sandbox with the selected provider; webhooks are reachable over HTTPS.</li>
+<li>Password reset and email confirmation arrive in the inbox, not spam.</li>
+<li>Mobile, tablet and desktop layouts have no horizontal scroll.</li>
+<li>Arabic RTL and at least one other locale render correctly.</li>
+<li>Backups exist and a restore has been tested.</li>
+<li><code>DEBUG=0</code>, a unique secret key, HTTPS and secure cookies are set.</li>
+</ul>
+
+<h2 id="mistakes">Common first-site mistakes</h2>
+<div class="table-scroll"><table><thead><tr><th>Mistake</th><th>Fix</th></tr></thead><tbody>
+<tr><td>Editing sections but never publishing</td><td>Publish the page, then hard-refresh the public URL.</td></tr>
+<tr><td>Leaving demo users active</td><td>Change the owner password and delete or disable demo staff/customers.</td></tr>
+<tr><td>Using a personal Gmail as the from address</td><td>Use a domain address with SPF, DKIM and DMARC configured.</td></tr>
+<tr><td>Enabling every payment provider</td><td>Enable only providers with complete, tested credentials.</td></tr>
+<tr><td>Uploading huge unoptimised photos</td><td>Resize to the display size and compress before upload.</td></tr>
+<tr><td>Assuming seed data is production content</td><td>Replace or delete every demo record listed above.</td></tr>
+</tbody></table></div>
+</article></main>
+</div></main>
+<dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightboxTitle">
+  <div class="lightbox__bar"><span class="lightbox__title" id="lightboxTitle">Screenshot</span><div class="lightbox__actions"><button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left"></i></button><button class="lightbox__btn" type="button" data-lightbox-next aria-label="Next screenshot"><i class="fa-solid fa-chevron-right"></i></button><button class="lightbox__btn" type="button" data-lightbox-close aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button></div></div>
+  <div class="lightbox__stage"><img data-lightbox-image src="" alt=""><p class="lightbox__caption" data-lightbox-caption></p></div>
+</dialog>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Going live</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span></div></footer>
+<script src="assets/docs.js"></script>
+</body>
+</html>

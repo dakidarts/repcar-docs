@@ -2,11 +2,11 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Testing — RepCar documentation</title>
-<meta name="description" content="Commands, coverage areas and the release gate.">
+<title>Launch checklist — RepCar documentation</title>
+<meta name="description" content="The buyer-side checks that catch broken launches before customers do.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://repcar.dakidarts.com/testing.html">
-<meta property="og:title" content="Testing — RepCar"><meta property="og:description" content="Commands, coverage areas and the release gate.">
+<meta property="og:title" content="Launch checklist — RepCar"><meta property="og:description" content="The buyer-side checks that catch broken launches before customers do.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://repcar.dakidarts.com/testing.html">
 <meta name="theme-color" content="#0b2154">
 <link rel="icon" href="assets/favicon.svg">
@@ -18,9 +18,9 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-inner">
-  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu"><i class="fa-solid fa-bars"></i></button>
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsSidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
-  <nav class="topnav" aria-label="Primary"><a href="overview.html" class="">Overview</a><a href="content-studio.html" class="">Content Studio</a><a href="payments.html" class="">Payments</a><a href="licensing.html" class="">Licensing</a><a href="deployment.html" class="">Deploy</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <nav class="topnav" id="primaryNav" aria-label="Primary"><a href="features.html" class="">Features</a><a href="installation.html" class="">Install</a><a href="content-studio.html" class="">Content Studio</a><a href="editions.html" class="">Editions</a><a href="deployment.html" class="">Going live</a><a href="screenshots.html" class="">Screenshots</a></nav>
   <div class="top-actions">
     <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
     <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -28,41 +28,90 @@
   </div>
 </div></header>
 <main id="main"><div class="docs-layout">
-  <aside class="docs-sidebar" aria-label="Documentation">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation">
     <div class="docs-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search the manual…" aria-label="Search documentation" data-docs-search></div>
-    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="installation.html" class="">Installation</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Distribution</a><a href="deployment.html" class="">Deployment</a><a href="i18n.html" class="">Internationalisation</a><a href="testing.html" class="active">Testing</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
+    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="features.html" class="">Features</a><a href="installation.html" class="">Installation</a><a href="first-site.html" class="">First site checklist</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="editions.html" class="">Editions</a><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Package contents</a><a href="deployment.html" class="">Going live</a><a href="i18n.html" class="">Languages</a><a href="testing.html" class="active">Launch checklist</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
   </aside>
   <main class="docs-main"><article>
-<h1>Testing</h1>
-<pre><code>.venv/bin/python manage.py check
-.venv/bin/python manage.py makemigrations --check
-.venv/bin/pytest</code></pre>
-<h2>Covered</h2>
-<ul>
-<li>Public pages and section rendering.</li>
-<li>Editor draft/save/publish/revision and permissions.</li>
-<li>Section schema vs templates.</li>
-<li>Media upload.</li>
-<li>Space access, settings and CRUD.</li>
-<li>Cart, checkout, coupon and order.</li>
-<li>Booking conversion, job totals and invoices.</li>
-<li>Stripe signature/idempotency and Flutterwave card encryption.</li>
-<li>Newsletter opt-in, confirm/unsubscribe and campaigns.</li>
-<li>Support tickets, contact messages and chat.</li>
-<li>Licence middleware and demo read-only.</li>
-<li>Login, signup and hidden unconfigured socials.</li>
-<li>Language switching and RTL.</li>
+<h1>Launch checklist</h1>
+<p class="lead">A launch is not finished when the home page looks right. Work through this list in order, test from a private browser window, and keep a copy of every result.</p>
+
+<h2 id="content">1. Content and brand</h2>
+<ul class="check-list">
+<li><i class="fa-solid fa-check"></i><span>Brand name, legal name, tagline, logo, logo mark, favicon and social image are real, not demo assets.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Phone, email, address, opening hours, map and social links are correct in <strong>Settings → Contact</strong>.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Home, About, Services, Projects, Team, Reviews, Pricing, FAQ, Contact, Privacy and Terms pages are rewritten.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Demo services, projects, products, team members and reviews are deleted or replaced.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Every image has useful alt text. No image is a stretched or broken placeholder.</span></li>
 </ul>
-<h2>Rules</h2>
+
+<h2 id="navigation">2. Navigation and pages</h2>
+<ul class="check-list">
+<li><i class="fa-solid fa-check"></i><span>Main menu, footer links and booking button point to real pages.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Mega-menu groups, badges and translated labels display correctly.</span></li>
+<li><i class="fa-solid fa-check"></i><span>No page returns a 404 from the menu, sitemap or footer.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Every public page looks correct at desktop, tablet and phone widths, in light and dark themes.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Revisions restore the right title, SEO fields and sections.</span></li>
+</ul>
+
+<h2 id="money">3. Booking, shop and money</h2>
+<ul class="check-list">
+<li><i class="fa-solid fa-check"></i><span>Submit a booking from a private window. Confirm the acknowledgement email, staff notification and the request inside <strong>Space → Bookings</strong>.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Convert the booking to an appointment and a job card. Add a part and labour, then create an estimate and an invoice.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Place a shop order as a guest and as a signed-in customer. Check stock, shipping, tax and the order email.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Pay a sandbox invoice with each enabled provider, then refund a small amount from <strong>Space → Payments</strong>.</span></li>
+<li><i class="fa-solid fa-check"></i><span>The payment ledger shows the intent, charge, refund and webhook with a valid signature.</span></li>
+</ul>
+
+<h2 id="messages">4. Email, marketing and support</h2>
+<ul class="check-list">
+<li><i class="fa-solid fa-check"></i><span>Run the email provider connection test, then send a campaign preview to yourself and a real test to a second address.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Subscribe to the newsletter, confirm the opt-in, click the tracking link and unsubscribe.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Open a support ticket and a website chat. Reply as staff and confirm the customer receives email and an in-app notification.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Send a contact message, reply as staff and check the delivery copy.</span></li>
+</ul>
+
+<h2 id="seo">5. Search and sharing</h2>
+<ul class="check-list">
+<li><i class="fa-solid fa-check"></i><span>The domain in <strong>Settings → General</strong> is the final public URL.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Every page has a unique title and description. The social image preview looks correct.</span></li>
+<li><i class="fa-solid fa-check"></i><span><code>/sitemap.xml</code>, <code>/robots.txt</code>, the journal RSS feed and the HTML sitemap load.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Structured data for products, services and articles is present when the page type calls for it.</span></li>
+<li><i class="fa-solid fa-check"></i><span>No hidden demo or staging page is listed in the sitemap.</span></li>
+</ul>
+
+<h2 id="security">6. Accounts and security</h2>
+<ul class="check-list">
+<li><i class="fa-solid fa-check"></i><span>Every demo account is deleted, renamed or has a new password.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Owner and admin accounts use two-factor authentication where possible.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Staff roles are correct: advisors cannot open owner settings or the licence screen.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Provider secrets are entered fresh and never left in a screenshot or ticket.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Account closure and privacy export work from a test customer.</span></li>
+</ul>
+
+<h2 id="backups">7. Backups and monitoring</h2>
+<ul class="check-list">
+<li><i class="fa-solid fa-check"></i><span>A database backup runs daily and a restore has been tested.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Media or the S3 bucket is backed up with the same schedule.</span></li>
+<li><i class="fa-solid fa-check"></i><span>Someone receives the payment, email and licence alerts.</span></li>
+<li><i class="fa-solid fa-check"></i><span>The previous release can be restored if the next update fails.</span></li>
+</ul>
+
+<h2 id="after">After launch week</h2>
 <ul>
-<li>Never call real providers in tests.</li>
-<li>Mock <code>apps.core.outbound.safe_request</code>.</li>
-<li>Add a regression test with every bug fix.</li>
-<li>Keep the suite green before packaging.</li>
+<li>Watch the first real bookings, orders and support tickets for broken assumptions.</li>
+<li>Review the payment ledger for failed intents and webhook errors.</li>
+<li>Check spam and deliverability after the first campaign.</li>
+<li>Ask a customer to complete one path on a phone and report anything confusing.</li>
+<li>Re-run this list after any theme, navigation or provider change.</li>
 </ul>
 </article></main>
 </div></main>
-<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Deploy</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a></span></div></footer>
+<dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightboxTitle">
+  <div class="lightbox__bar"><span class="lightbox__title" id="lightboxTitle">Screenshot</span><div class="lightbox__actions"><button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left"></i></button><button class="lightbox__btn" type="button" data-lightbox-next aria-label="Next screenshot"><i class="fa-solid fa-chevron-right"></i></button><button class="lightbox__btn" type="button" data-lightbox-close aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button></div></div>
+  <div class="lightbox__stage"><img data-lightbox-image src="" alt=""><p class="lightbox__caption" data-lightbox-caption></p></div>
+</dialog>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Going live</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span></div></footer>
 <script src="assets/docs.js"></script>
 </body>
 </html>

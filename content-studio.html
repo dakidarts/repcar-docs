@@ -18,9 +18,9 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-inner">
-  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu"><i class="fa-solid fa-bars"></i></button>
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsSidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
-  <nav class="topnav" aria-label="Primary"><a href="overview.html" class="">Overview</a><a href="content-studio.html" class="active">Content Studio</a><a href="payments.html" class="">Payments</a><a href="licensing.html" class="">Licensing</a><a href="deployment.html" class="">Deploy</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <nav class="topnav" id="primaryNav" aria-label="Primary"><a href="features.html" class="">Features</a><a href="installation.html" class="">Install</a><a href="content-studio.html" class="active">Content Studio</a><a href="editions.html" class="">Editions</a><a href="deployment.html" class="">Going live</a><a href="screenshots.html" class="">Screenshots</a></nav>
   <div class="top-actions">
     <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
     <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -28,57 +28,106 @@
   </div>
 </div></header>
 <main id="main"><div class="docs-layout">
-  <aside class="docs-sidebar" aria-label="Documentation">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation">
     <div class="docs-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search the manual…" aria-label="Search documentation" data-docs-search></div>
-    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="installation.html" class="">Installation</a><div class="docs-group">Product</div><a href="content-studio.html" class="active">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Distribution</a><a href="deployment.html" class="">Deployment</a><a href="i18n.html" class="">Internationalisation</a><a href="testing.html" class="">Testing</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
+    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="features.html" class="">Features</a><a href="installation.html" class="">Installation</a><a href="first-site.html" class="">First site checklist</a><div class="docs-group">Product</div><a href="content-studio.html" class="active">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="editions.html" class="">Editions</a><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Package contents</a><a href="deployment.html" class="">Going live</a><a href="i18n.html" class="">Languages</a><a href="testing.html" class="">Launch checklist</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
   </aside>
   <main class="docs-main"><article>
 <h1>Content Studio</h1>
-<p>Every public page is a <code>cms.Page</code> with a JSON list of sections. Template pages are shared layouts for service/project/post/product/team detail and archive routes. The editor is a three-column Shopify-style workspace.</p>
+<p class="lead">Content Studio is the visual editor for the public website. You see the real page in the centre, choose a section on the left and edit its fields on the right. When the page looks right, publish it. No HTML or Python is required.</p>
+<div class="callout"><i class="fa-solid fa-lightbulb"></i><div><strong>Safe by default.</strong> Saving keeps your changes in a draft. The public page only changes when you press <strong>Publish</strong>, so you can work without breaking the live site.</div></div>
+
+<h2>Open the editor</h2>
+<ol>
+<li>Sign in and open <strong>Space → Content Studio</strong>.</li>
+<li>Choose a page from the page picker, or create a new page.</li>
+<li>Use the device icons in the topbar to preview desktop, tablet and mobile.</li>
+<li>Click a section in the left rail or directly in the preview.</li>
+<li>Edit the fields in the right inspector. Changes update the preview as you type.</li>
+<li>Press <strong>Save</strong> to keep a draft, then <strong>Publish</strong> when the page is ready.</li>
+</ol>
+
+<h2 id="rebrand">Rebrand without code</h2>
+<p>The same console controls the brand, the theme and every public page. Work in this order so previews stay coherent:</p>
+<ol>
+<li><strong>Identity.</strong> Open <strong>Space → Settings → General</strong> and set the brand name, legal name, tagline, domain and timezone. Then open <strong>Brand</strong> for the logo, logo mark, favicon and social image.</li>
+<li><strong>Contact and hours.</strong> In <strong>Contact</strong>, replace the phone, email, address, map link and opening hours. These values feed the topbar, footer, booking confirmations and every email.</li>
+<li><strong>Theme.</strong> In <strong>Theme</strong>, change the light and dark colour tokens, display and body fonts, Google Fonts URL, radii, shadows and button shape. Use the token preview and check both public themes.</li>
+<li><strong>Navigation.</strong> In the Content Studio, open <strong>Navigation</strong>, add or reorder items, create mega-menu groups, set badges and add translated labels.</li>
+<li><strong>Pages.</strong> Edit the home page, then About, Services, Contact and the legal pages. Save drafts, preview at three widths, then publish.</li>
+<li><strong>SEO.</strong> Set the default title, description and social image in <strong>Settings → SEO</strong>, then refine each page in the SEO panel.</li>
+</ol>
+<div class="callout"><i class="fa-solid fa-palette"></i><div><strong>Nothing above needs a code change.</strong> The buyer owns the name, colours, type, navigation, copy and images. If a section needs a new field, that is a product change, not a content task.</div></div>
+
 <h2>The workspace</h2>
 <ul>
-<li><strong>Topbar</strong> — page picker, device widths, undo/redo, preview language, refresh, view, save, publish, discard.</li>
-<li><strong>Left rail</strong> — sections, navigation, reusable sections, SEO, page CSS, history, page settings.</li>
-<li><strong>Left panel</strong> — drag-reorder section list, visibility, duplicate/delete and insert points.</li>
-<li><strong>Centre</strong> — live iframe preview. Click a section to select it; field edits replace the section without reloading the page.</li>
-<li><strong>Right inspector</strong> — grouped fields, repeaters, image/icon/link pickers and advanced controls.</li>
+<li><strong>Topbar</strong> — page picker, device widths, undo/redo, preview language, refresh, view live page, save, publish and discard.</li>
+<li><strong>Left rail</strong> — sections, navigation, reusable sections, SEO, page CSS, history and page settings.</li>
+<li><strong>Section list</strong> — drag to reorder, add between sections, hide, duplicate or delete.</li>
+<li><strong>Centre</strong> — live preview of the real page. Click any section to select it.</li>
+<li><strong>Right inspector</strong> — content fields, repeaters, image/icon/link pickers, layout and spacing, style and advanced settings.</li>
 </ul>
-<h2>Draft and publish</h2>
-<p>Save writes a draft. The live page stays unchanged. Publish promotes the draft, bumps the content version and writes a revision. Restore copies a revision back and creates a new revision. Discard drops the draft.</p>
-<pre><code>Page.route                  public path
-Page.get_sections()         published sections
-Page.get_draft_sections()   draft fallback
-Page.publish()              promote + revision
-Page.create_revision()      immutable snapshot</code></pre>
-<h2>Section JSON</h2>
-<pre><code>{
-  "id": "sec_a1b2c3",
-  "type": "hero",
-  "visible": true,
-  "settings": {"title": "Auto care that keeps you moving."},
-  "items": [{"title": "Slide one", "image": "/media/..."}],
-  "translations": {
-    "fr": {"settings": {"title": "..."}, "items": [...]}
-  }
-}</code></pre>
-<h2>Section library</h2>
-<p>There are 53 shipped section types: headers, rich text, image/text, feature grids, stats, process steps, values, timeline, services tabs, service detail, FAQ, pricing, testimonials, team, blog listings, article body/footer, project detail, product detail, CTA, booking, newsletter, contact, map, gallery, video, quote, logos, sitemap, style guide, 404, spacer and custom HTML.</p>
-<h2>Adding a section</h2>
-<ol>
-<li>Add the definition in <code>apps/cms/section_library.py</code>.</li>
-<li>Add <code>templates/cms/sections/&lt;type&gt;.html</code>.</li>
-<li>Add object context in <code>renderer.section_data</code> if it queries models.</li>
-<li>Seed a default layout if it ships on a page.</li>
-<li>Add render + editor tests.</li>
-</ol>
+
+<h2>What you can edit</h2>
+<div class="table-scroll"><table><thead><tr><th>Type</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Text</td><td>Headlines, body copy, button labels, eyebrows, captions and rich text.</td></tr>
+<tr><td>Media</td><td>Hero images, galleries, logos, icons, videos and background images.</td></tr>
+<tr><td>Links</td><td>Internal pages, services, projects, journal posts, products, team profiles or external URLs.</td></tr>
+<tr><td>Repeaters</td><td>Slides, service cards, testimonials, FAQs, steps, logos, team members and gallery items.</td></tr>
+<tr><td>Layout</td><td>Section spacing, backgrounds, alignment, columns, visibility and anchor IDs.</td></tr>
+</tbody></table></div>
+
+<h2>Add, move and remove sections</h2>
+<ul>
+<li><strong>Add:</strong> use the <strong>Add</strong> button or an insert point between sections. Choose from 55 section types: hero, rich text, image and text, feature grid, stats, tabs, pricing, FAQ, testimonials, team, gallery, map, booking, newsletter, contact, CTA and more.</li>
+<li><strong>Reorder:</strong> drag the handle beside a section.</li>
+<li><strong>Hide:</strong> keep the section in the draft but remove it from the published page.</li>
+<li><strong>Duplicate:</strong> copy a section and change only the fields that differ.</li>
+<li><strong>Delete:</strong> remove a section; publish afterwards to update the live page.</li>
+</ul>
+
+<h2>Drafts, publish and history</h2>
+<ul>
+<li><strong>Save draft</strong> stores your work without changing the public site.</li>
+<li><strong>Publish</strong> makes the draft live and records a revision.</li>
+<li><strong>Discard draft</strong> throws away unpublished changes and returns to the live version.</li>
+<li><strong>History</strong> lists previous revisions. Restore creates a new revision from the old snapshot, so nothing is lost.</li>
+</ul>
+
 <h2>Media, icons and links</h2>
-<p>The media picker lists and uploads to the configured storage (local, S3 or CloudFront). The icon picker is a curated Font Awesome 6 Free set. The link picker lists pages, services, projects, journal posts, products and team profiles.</p>
-<h2>Translations</h2>
-<p>The preview language selector edits per-section overrides. Empty overrides inherit English. UI strings are handled separately by gettext.</p>
-<div class="callout"><i class="fa-solid fa-lightbulb"></i><div><strong>Inline live editing.</strong> Field changes are debounced, rendered by the section preview endpoint and posted into the iframe. Structural changes reload the preview.</div></div>
+<p>The media picker uploads to the configured storage and stores dimensions, folder, tags and usage. The icon picker uses the included Font Awesome set. The link picker lists your real pages and records, so you do not have to type URLs.</p>
+
+<h2>SEO and sharing</h2>
+<p>Each page has its own SEO title, description, keywords, canonical URL, social image and noindex switch. The public templates use them for the page metadata and social cards. Global defaults live in Settings → SEO.</p>
+
+<h2>Navigation</h2>
+<p>The navigation editor controls the header and footer menus, labels, links, order and visibility. Labels fall back to the translated UI string when a language-specific label is empty.</p>
+
+<h2>Languages</h2>
+<p>Use the preview language selector to edit French, Spanish, German, Portuguese or Arabic content. Each section stores overrides; an empty override inherits English. The Arabic preview switches the page to RTL so you can check the layout.</p>
+
+<h2>Reusable sections</h2>
+<p>Save a section as reusable when the same band appears on several pages — a CTA, a trust strip or a warranty note. Insert it into another page, then edit the copy there without affecting the original. Reusable sections save time; they do not force every page to stay identical.</p>
+
+<h2>Page settings and custom CSS</h2>
+<p>Change the page title, slug, status, template, header/footer visibility and custom CSS per page. Custom CSS is for a trusted owner or developer; it is scoped to that page.</p>
+
+<h2>Publishing checklist</h2>
+<ul>
+<li>Preview on desktop, tablet and mobile.</li>
+<li>Check both light and dark public themes.</li>
+<li>Open every link in the section.</li>
+<li>Publish, then open the public URL in a private window.</li>
+<li>Check the SEO title and social image.</li>
+</ul>
+<p><a class="btn btn-primary" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Try it in the demo</a> <a class="btn btn-outline" href="first-site.html">First-site checklist</a></p>
 </article></main>
 </div></main>
-<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Deploy</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a></span></div></footer>
+<dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightboxTitle">
+  <div class="lightbox__bar"><span class="lightbox__title" id="lightboxTitle">Screenshot</span><div class="lightbox__actions"><button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left"></i></button><button class="lightbox__btn" type="button" data-lightbox-next aria-label="Next screenshot"><i class="fa-solid fa-chevron-right"></i></button><button class="lightbox__btn" type="button" data-lightbox-close aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button></div></div>
+  <div class="lightbox__stage"><img data-lightbox-image src="" alt=""><p class="lightbox__caption" data-lightbox-caption></p></div>
+</dialog>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Going live</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span></div></footer>
 <script src="assets/docs.js"></script>
 </body>
 </html>

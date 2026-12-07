@@ -18,9 +18,9 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-inner">
-  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu"><i class="fa-solid fa-bars"></i></button>
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsSidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
-  <nav class="topnav" aria-label="Primary"><a href="overview.html" class="">Overview</a><a href="content-studio.html" class="">Content Studio</a><a href="payments.html" class="">Payments</a><a href="licensing.html" class="">Licensing</a><a href="deployment.html" class="">Deploy</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <nav class="topnav" id="primaryNav" aria-label="Primary"><a href="features.html" class="">Features</a><a href="installation.html" class="">Install</a><a href="content-studio.html" class="">Content Studio</a><a href="editions.html" class="">Editions</a><a href="deployment.html" class="">Going live</a><a href="screenshots.html" class="">Screenshots</a></nav>
   <div class="top-actions">
     <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
     <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -28,18 +28,33 @@
   </div>
 </div></header>
 <main id="main"><div class="docs-layout">
-  <aside class="docs-sidebar" aria-label="Documentation">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation">
     <div class="docs-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search the manual…" aria-label="Search documentation" data-docs-search></div>
-    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="installation.html" class="">Installation</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="active">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Distribution</a><a href="deployment.html" class="">Deployment</a><a href="i18n.html" class="">Internationalisation</a><a href="testing.html" class="">Testing</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
+    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="features.html" class="">Features</a><a href="installation.html" class="">Installation</a><a href="first-site.html" class="">First site checklist</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="active">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="editions.html" class="">Editions</a><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Package contents</a><a href="deployment.html" class="">Going live</a><a href="i18n.html" class="">Languages</a><a href="testing.html" class="">Launch checklist</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
   </aside>
   <main class="docs-main"><article>
-<h1>Space dashboard</h1>
-<p><code>/space/</code> is the only staff surface. It uses the Spark-derived dashboard framework in <code>static/dashboard/</code> with RepCar colours, Font Awesome icons and light/dark themes.</p>
+<h1>Space console</h1>
+<p class="lead"><code>/space/</code> is the staff area. It is separate from the public website and from the customer account. Owners, admins, advisors and technicians see the tools their role allows; customers never enter this console.</p>
+<h2>Who can do what</h2>
+<div class="table-scroll"><table><thead><tr><th>Role</th><th>Typical access</th></tr></thead><tbody>
+<tr><td>Owner</td><td>Everything, including licence activation, settings, users, audit log and distribution status.</td></tr>
+<tr><td>Admin</td><td>Daily operations, content, commerce, marketing, support, users and settings except owner-only licence actions.</td></tr>
+<tr><td>Service advisor</td><td>Bookings, appointments, customers, job cards, estimates, invoices and support.</td></tr>
+<tr><td>Technician</td><td>Assigned work orders, tasks, time entries and inspection notes.</td></tr>
+<tr><td>Customer</td><td>Public account only: profile, vehicles, bookings, orders, invoices and support tickets.</td></tr>
+</tbody></table></div>
 <h2>Shell</h2>
 <ul>
 <li>Navy sidebar with grouped navigation and live counts.</li>
 <li>Topbar with quick create, global search, notifications, theme toggle and profile menu.</li>
 <li>Page header with actions, stat cards, filter bars, paginated tables and empty states.</li>
+</ul>
+<h2>Sidebar behaviour</h2>
+<p>The sidebar is expanded on desktop and off-canvas on tablet/mobile. The topbar button collapses or expands it; the icon changes direction and <code>aria-expanded</code> follows the state. Clicking the page content or the dimmed backdrop closes an open drawer. The same button reopens it.</p>
+<ul>
+<li>Desktop: 276px expanded, 0px collapsed; the content reclaims the full width.</li>
+<li>Tablet/mobile: slide-in drawer with a backdrop; links close it on navigation.</li>
+<li>No hover-only navigation: every section is reachable by keyboard and the toggle is a real button.</li>
 </ul>
 <h2>List surfaces</h2>
 <p>Lists show image thumbnails for products, media, projects and team; icons for records without images. Search/filter bars are real GET forms. Row actions open, edit, view or delete with confirmation. Every list paginates.</p>
@@ -57,7 +72,7 @@
 <tr><td>Payments</td><td>Stripe/PayPal/Flutterwave credentials, modes and webhook secrets.</td></tr>
 <tr><td>Sign-in</td><td>Google/GitHub/LinkedIn/Apple OAuth credentials.</td></tr>
 <tr><td>SEO</td><td>Default metadata and analytics IDs.</td></tr>
-<tr><td>License</td><td>Dakid Arts LicenseHub status.</td></tr>
+<tr><td>License</td><td>Dakidarts® LicenseHub status.</td></tr>
 <tr><td>Distribution</td><td>Edition and storage summary.</td></tr>
 </tbody></table>
 <h2>Analytics</h2>
@@ -66,7 +81,11 @@
 <p>The console theme toggle stores <code>repcar-console-theme</code>. All components must be checked in light and dark mode. No decorative dots, pulsing indicators, one-corner borders or gradients.</p>
 </article></main>
 </div></main>
-<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Deploy</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a></span></div></footer>
+<dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightboxTitle">
+  <div class="lightbox__bar"><span class="lightbox__title" id="lightboxTitle">Screenshot</span><div class="lightbox__actions"><button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left"></i></button><button class="lightbox__btn" type="button" data-lightbox-next aria-label="Next screenshot"><i class="fa-solid fa-chevron-right"></i></button><button class="lightbox__btn" type="button" data-lightbox-close aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button></div></div>
+  <div class="lightbox__stage"><img data-lightbox-image src="" alt=""><p class="lightbox__caption" data-lightbox-caption></p></div>
+</dialog>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Going live</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span></div></footer>
 <script src="assets/docs.js"></script>
 </body>
 </html>

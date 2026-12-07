@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Licensing — RepCar documentation</title>
-<meta name="description" content="Dakid Arts LicenseHub, Codester and the read-only demo.">
+<meta name="description" content="Dakidarts® LicenseHub, Codester and the read-only demo.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://repcar.dakidarts.com/licensing.html">
-<meta property="og:title" content="Licensing — RepCar"><meta property="og:description" content="Dakid Arts LicenseHub, Codester and the read-only demo.">
+<meta property="og:title" content="Licensing — RepCar"><meta property="og:description" content="Dakidarts® LicenseHub, Codester and the read-only demo.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://repcar.dakidarts.com/licensing.html">
 <meta name="theme-color" content="#0b2154">
 <link rel="icon" href="assets/favicon.svg">
@@ -18,9 +18,9 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-inner">
-  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu"><i class="fa-solid fa-bars"></i></button>
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsSidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
-  <nav class="topnav" aria-label="Primary"><a href="overview.html" class="">Overview</a><a href="content-studio.html" class="">Content Studio</a><a href="payments.html" class="">Payments</a><a href="licensing.html" class="active">Licensing</a><a href="deployment.html" class="">Deploy</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <nav class="topnav" id="primaryNav" aria-label="Primary"><a href="features.html" class="">Features</a><a href="installation.html" class="">Install</a><a href="content-studio.html" class="">Content Studio</a><a href="editions.html" class="">Editions</a><a href="deployment.html" class="">Going live</a><a href="screenshots.html" class="">Screenshots</a></nav>
   <div class="top-actions">
     <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
     <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -28,23 +28,82 @@
   </div>
 </div></header>
 <main id="main"><div class="docs-layout">
-  <aside class="docs-sidebar" aria-label="Documentation">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation">
     <div class="docs-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search the manual…" aria-label="Search documentation" data-docs-search></div>
-    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="installation.html" class="">Installation</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="licensing.html" class="active">Licensing</a><a href="distribution.html" class="">Distribution</a><a href="deployment.html" class="">Deployment</a><a href="i18n.html" class="">Internationalisation</a><a href="testing.html" class="">Testing</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
+    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="features.html" class="">Features</a><a href="installation.html" class="">Installation</a><a href="first-site.html" class="">First site checklist</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="editions.html" class="">Editions</a><a href="licensing.html" class="active">Licensing</a><a href="distribution.html" class="">Package contents</a><a href="deployment.html" class="">Going live</a><a href="i18n.html" class="">Languages</a><a href="testing.html" class="">Launch checklist</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
   </aside>
   <main class="docs-main"><article>
-<h1>Licensing and editions</h1>
-<h2>Dakid Arts</h2>
-<p>The source checkout is <code>dakidarts</code>. In production, set <code>REPCAR_LICENSE_ENFORCED=1</code> or enable LicenseHub in settings. The middleware allows auth, licence, static, media, health and webhooks; other staff paths redirect to <code>/space/license/</code> and public pages show a 402 licence screen until a valid key is verified.</p>
-<p>Activation posts the key, installation ID, domain, environment, version and product <code>repcar</code> to LicenseHub. Certificates are verified with Ed25519 when present. Status is cached for 60 seconds.</p>
-<h2>Codester</h2>
-<p>The distribution builder rewrites the edition to <code>codester</code>. Licence middleware returns immediately. No licence screens are advertised.</p>
-<h2>Demo</h2>
-<p>Edition <code>demo</code> (or <code>REPCAR_DEMO_MODE=1</code>) blocks every non-safe method except auth, language, health and webhooks. The demo is read-only even for staff.</p>
-<div class="callout"><i class="fa-solid fa-key"></i><div><strong>Never add a hidden bypass.</strong> All edition gates read <code>config/edition.py</code>.</div></div>
+<h1>Your licence and edition</h1>
+<p class="lead">Thank you for choosing RepCar. Your purchase includes a complete workshop platform, a visual page editor and a staff console. This page explains the two buyer editions, how to activate a Dakidarts® licence and what your team can change without writing code.</p>
+<div class="table-scroll"><table><thead><tr><th>Edition</th><th>Best for</th><th>Licence key</th><th>Same product features</th></tr></thead><tbody>
+<tr><td><strong>Dakidarts®</strong></td><td>Buyers who purchased from dakidarts.com</td><td>Yes, enter it once in the console</td><td>Yes</td></tr>
+<tr><td><strong>Codester</strong></td><td>Buyers who purchased from Codester</td><td>No key required</td><td>Yes</td></tr>
+<tr><td><strong>Demo</strong></td><td>Public product showcase</td><td>No key</td><td>Read-only demonstration</td></tr>
+</tbody></table></div>
+
+<h2 id="benefits">What your Dakidarts® licence gives you</h2>
+<p>The licence adds activation and installation protection. It does <strong>not</strong> remove features. Everything below is included and works end to end:</p>
+<div class="feature-grid">
+  <article class="feature-card"><i class="fa-solid fa-pen-ruler"></i><h3>Edit every page visually</h3><p>Open Content Studio, change sections, preview at desktop/tablet/mobile, save a draft and publish. No template files, no build step.</p></article>
+  <article class="feature-card"><i class="fa-solid fa-palette"></i><h3>Change the theme from the dashboard</h3><p>Staff with console access can update brand colours, fonts, radii, shadows, light/dark tokens and custom CSS in <strong>Settings → Theme</strong>. The public site reads those tokens immediately.</p></article>
+  <article class="feature-card"><i class="fa-solid fa-image"></i><h3>Replace the brand</h3><p>Upload the logo lockup, square mark, favicon and social image. Update the display name, legal name, tagline, domain, contact details and social profiles.</p></article>
+  <article class="feature-card"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Run the workshop</h3><p>Bookings, appointments, job cards, parts, labour, inspections, estimates and invoices are part of the same console.</p></article>
+  <article class="feature-card"><i class="fa-solid fa-bag-shopping"></i><h3>Sell parts and take payment</h3><p>Products, stock, carts, coupons, orders, invoices and hosted checkout through enabled providers.</p></article>
+  <article class="feature-card"><i class="fa-solid fa-bullhorn"></i><h3>Run marketing and support</h3><p>Newsletter, Email Studio, campaigns, tickets, contact messages, website chat and notifications.</p></article>
+</div>
+
+<h2 id="no-code">What staff can change without touching code</h2>
+<div class="table-scroll"><table><thead><tr><th>Surface</th><th>What the buyer controls</th></tr></thead><tbody>
+<tr><td>Settings → General</td><td>Brand name, legal name, tagline, domain, currency, language, timezone, founded year, owner name</td></tr>
+<tr><td>Settings → Brand</td><td>Header logo, square mark, favicon, social image, announcement, maintenance message</td></tr>
+<tr><td>Settings → Theme</td><td>All public colour tokens for light and dark, font pair, Google Fonts URL, type scale, radii, shadows, custom CSS/JS</td></tr>
+<tr><td>Settings → Contact</td><td>Phone, email, address, map, opening hours</td></tr>
+<tr><td>Settings → Social</td><td>Topbar and footer profile links</td></tr>
+<tr><td>Settings → Commerce</td><td>Tax, stock rules, booking rules and feature flags</td></tr>
+<tr><td>Settings → SEO</td><td>Default title, description, social image and analytics IDs</td></tr>
+<tr><td>Content Studio</td><td>Every page, section, navigation menu, SEO block, page CSS and per-language content</td></tr>
+<tr><td>Space lists</td><td>Services, projects, journal posts, products, team, reviews, FAQs, pricing, orders, bookings and invoices</td></tr>
+</tbody></table></div>
+<div class="callout"><i class="fa-solid fa-check"></i><div><strong>End to end:</strong> the theme screen saves your tokens to the database and the public base template prints them after the stock stylesheet. You do not edit Python, HTML or CSS to rebrand the site.</div></div>
+
+<h2 id="dakidarts">Activate your Dakidarts® licence</h2>
+<p>A licence is tied to the installation and the domain. Activate after the site is reachable on its real HTTPS address.</p>
+<ol>
+<li>Sign in as the owner. Only the owner can manage licence operations.</li>
+<li>Open <strong>Space → License</strong>.</li>
+<li>Paste the key from your purchase email and select <strong>Activate</strong>.</li>
+<li>Confirm the status, domain and installation ID shown in the console.</li>
+<li>Open the public site in a private window. It should load normally, with no licence screen.</li>
+</ol>
+<div class="callout callout--warn"><i class="fa-solid fa-key"></i><div><strong>Changing domain?</strong> Activate on the final domain. If you move the site, update the licence in the console or contact Dakidarts® support. Do not share your key with another installation.</div></div>
+
+<h2 id="codester">If you bought Codester</h2>
+<p>The Codester edition does not ask for a key. There is no activation screen or licence request. The editor, workshop, shop, payments, marketing, support and console are the same product features.</p>
+<p>You can ignore the Licence tab and the activation steps above. Your download is ready after installation and seeding.</p>
+
+<h2 id="demo">If you are using the demo</h2>
+<p>The public demo is read-only. You can browse the site, sign in with the demo accounts and explore the editor, but saving, publishing, booking, ordering and settings changes are blocked. It exists to evaluate the product, not to run a business.</p>
+<p>To go live, install the edition you purchased and use a fresh database. Never copy demo data into a real customer site without reviewing it.</p>
+
+<h2 id="care">Caring for your installation</h2>
+<ul>
+<li><strong>Change the demo accounts.</strong> Replace the seeded owner, advisor, technician and customer credentials before launch.</li>
+<li><strong>Keep backups.</strong> Back up the database and media on a schedule. Test a restore.</li>
+<li><strong>Protect your key.</strong> Treat the licence key like a password.</li>
+<li><strong>Use HTTPS.</strong> Required for secure sign-in, payment webhooks and OAuth callbacks.</li>
+<li><strong>Review provider secrets.</strong> Payment and email credentials are write-only in the console; re-enter them if you rotate a key.</li>
+<li><strong>Test before launch.</strong> Follow the <a href="first-site.html">first-site checklist</a> and pay a sandbox invoice.</li>
+</ul>
+
+<h2 id="more">Need more detail?</h2>
+<p><a class="btn btn-primary" href="editions.html">Compare editions side by side</a> <a class="btn btn-outline" href="installation.html">Install locally</a> <a class="btn btn-outline" href="deployment.html">Deploy to a server</a></p>
 </article></main>
 </div></main>
-<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Deploy</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a></span></div></footer>
+<dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightboxTitle">
+  <div class="lightbox__bar"><span class="lightbox__title" id="lightboxTitle">Screenshot</span><div class="lightbox__actions"><button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left"></i></button><button class="lightbox__btn" type="button" data-lightbox-next aria-label="Next screenshot"><i class="fa-solid fa-chevron-right"></i></button><button class="lightbox__btn" type="button" data-lightbox-close aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button></div></div>
+  <div class="lightbox__stage"><img data-lightbox-image src="" alt=""><p class="lightbox__caption" data-lightbox-caption></p></div>
+</dialog>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Going live</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span></div></footer>
 <script src="assets/docs.js"></script>
 </body>
 </html>

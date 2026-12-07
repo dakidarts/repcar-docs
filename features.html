@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features — RepCar documentation</title>
+<meta name="description" content="Every public surface, workshop tool and money path included in RepCar.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://repcar.dakidarts.com/features.html">
+<meta property="og:title" content="Features — RepCar"><meta property="og:description" content="Every public surface, workshop tool and money path included in RepCar.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://repcar.dakidarts.com/features.html">
+<meta name="theme-color" content="#0b2154">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-inner">
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="primaryNav" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
+  <nav class="topnav" id="primaryNav" aria-label="Primary"><a href="features.html" class="active">Features</a><a href="installation.html" class="">Install</a><a href="content-studio.html" class="">Content Studio</a><a href="editions.html" class="">Editions</a><a href="deployment.html" class="">Going live</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
+    <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    <a class="btn btn-sm btn-primary" href="https://dakidarts.com" target="_blank" rel="noopener">Buy</a>
+  </div>
+</div></header>
+<main id="main">
+<section class="page-hero"><div class="container">
+  <div>
+    <span class="eyebrow" style="color:#ffd7a8"><i class="fa-solid fa-layer-group"></i> The complete feature set</span>
+    <h1>One platform for the website, the workshop and the money.</h1>
+    <p>RepCar is not a theme with a demo dashboard. It is a working Django application: public pages you can rebuild without code, a service workbench, a shop, payments, marketing, support, analytics and multilingual content.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Try the live demo <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-outline" href="installation.html">Installation guide</a></div>
+    <dl class="hero-stats"><div><dt>53</dt><dd>editor sections</dd></div><div><dt>6</dt><dd>locales incl. RTL</dd></div><div><dt>3</dt><dd>payment gateways</dd></div></dl>
+  </div>
+  <figure class="browser-frame"><div class="browser-bar"><i class="fa-solid fa-lock"></i>demo-repcar.dakidarts.com/space/studio/</div><img src="assets/screens/studio.jpg" alt="RepCar Content Studio with sections, live preview and inspector" width="2000" height="1400"></figure>
+</div></section>
+<section class="landing-section"><div class="container">
+  <div class="section-head"><span class="eyebrow">Design and content</span><h2>Change the site without opening a template.</h2><p>Every public page is a database record made of sections. The buyer gets a visual editor, not a folder of HTML files that only a developer can touch.</p></div>
+  <div class="feature-grid">
+    <article class="feature-card"><i class="fa-solid fa-pen-ruler"></i><h3>Shopify-style Content Studio</h3><p>Section list and drag reorder on the left, desktop/tablet/mobile preview in the centre, grouped field inspector on the right.</p><ul><li>Save draft, publish, discard, restore revision</li><li>Reusable sections and custom page CSS</li><li>Click a section in the preview to edit it</li></ul></article>
+    <article class="feature-card"><i class="fa-solid fa-table-cells-large"></i><h3>55 section types</h3><p>Hero, rich text, image and text, stats, tabs, pricing, FAQ, team, reviews, gallery, map, booking, newsletter, contact, sitemap, style guide, 404 and more.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-palette"></i><h3>Dynamic design tokens</h3><p>Brand name, logos, favicon, colours, fonts, radii, shadows, SEO defaults, social links and contact details all come from SiteSettings and ThemeSettings.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-language"></i><h3>Content translations</h3><p>Every section stores per-language overrides in JSON. Empty overrides inherit English. Arabic switches the whole public shell to RTL.</p></article>
+    <article class="feature-card"><i class="fa-regular fa-images"></i><h3>Media library</h3><p>Folders, tags, checksum, dimensions, focal point and usage rows. Local media in development, S3 plus CloudFront when configured.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-rectangle-ad"></i><h3>Banners and announcements</h3><p>Scheduled, audience-aware and dismissible banners with real impression and click events instead of a static promo bar.</p></article>
+  </div>
+</div></section>
+<section class="landing-section section-muted"><div class="container">
+  <div class="section-head"><span class="eyebrow">Workshop</span><h2>One continuous service workflow.</h2><p>Booking request, contact, appointment, job card, estimate and invoice are connected records, not separate spreadsheets.</p></div>
+  <div class="feature-grid">
+    <article class="feature-card"><i class="fa-regular fa-calendar-check"></i><h3>Bookings and SLA</h3><p>Customer, vehicle, service, preferred slot, priority, source, assigned advisor and response timestamps.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Job cards</h3><p>Complaint, diagnosis, parts, labour, tasks, time entries, notes and customer signature in one workbench.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-file-invoice-dollar"></i><h3>Estimates and invoices</h3><p>Create an invoice from a job card, copy parts and labour, recalculate tax and discount, then share a hosted payment page.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-clipboard-check"></i><h3>Vehicle inspections</h3><p>Checklist results, measurements and a customer summary keep the diagnosis auditable and shareable.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-user-gear"></i><h3>Technicians and capacity</h3><p>Specialties, certifications, skills, hourly rate and daily capacity, with hours logged and QA metrics.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-briefcase"></i><h3>Hiring pipeline</h3><p>Job openings and applications move through configurable stages with rating, notes and audit history.</p></article>
+  </div>
+</div></section>
+<section class="landing-section"><div class="container">
+  <div class="section-head"><span class="eyebrow">Commerce</span><h2>Sell parts without a second stack.</h2><p>The catalog, cart, coupon, order and payment flow live in the same application as the workshop.</p></div>
+  <div class="feature-grid">
+    <article class="feature-card"><i class="fa-solid fa-box"></i><h3>Products and inventory</h3><p>Variants, gallery, pricing, SKU, fitment, specs, low-stock thresholds and an inventory movement ledger.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-bag-shopping"></i><h3>Guest and customer carts</h3><p>Session carts for guests, persistent carts for signed-in customers, coupons, tax and shipping in checkout.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-credit-card"></i><h3>Stripe, PayPal, Flutterwave</h3><p>Hosted checkout, Orders v2 and Flutterwave v4 charges with encrypted secrets and signed webhooks.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-receipt"></i><h3>Orders that explain themselves</h3><p>Snapshot line items, totals, payment status, fulfilment form, order events and CSV export.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-ticket"></i><h3>Coupons</h3><p>Percentage, fixed and free-shipping codes with minimum spend, usage caps, per-customer limits and schedules.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-star"></i><h3>Product reviews</h3><p>Moderated reviews recalculate the product rating and review count only when approved.</p></article>
+  </div>
+</div></section>
+<section class="landing-section section-muted"><div class="container">
+  <div class="section-head"><span class="eyebrow">Growth and support</span><h2>Marketing and customer care in the same console.</h2><p>Collect subscribers, send campaigns, answer tickets and reply to website chat without connecting a second SaaS just to start.</p></div>
+  <div class="feature-grid">
+    <article class="feature-card"><i class="fa-solid fa-users"></i><h3>Newsletter</h3><p>Double opt-in, confirm and unsubscribe tokens, suppression list, lists and segments.</p></article>
+    <article class="feature-card"><i class="fa-regular fa-envelope"></i><h3>Email Studio</h3><p>JSON block templates, live compiled preview, subject and preheader settings, and an HTML snapshot on save.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-bullhorn"></i><h3>Campaigns</h3><p>Per-recipient open pixels and click links, recipient rows and event telemetry instead of guessed numbers.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-life-ring"></i><h3>Support inbox</h3><p>Tickets, contact messages, website chat, internal notes and canned replies in one queue.</p></article>
+    <article class="feature-card"><i class="fa-regular fa-bell"></i><h3>Notifications</h3><p>In-app alerts respect per-user preferences and write delivery rows so staff can see what was sent.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-magnifying-glass-chart"></i><h3>First-party analytics</h3><p>Page views, unique visitors, searches, devices, top pages, conversion, revenue and booking series from your own database.</p></article>
+  </div>
+</div></section>
+<section class="landing-section"><div class="container">
+  <div class="section-head"><span class="eyebrow">For the buyer</span><h2>Built to be rebranded, resold and handed over.</h2><p>The buyer should not need the original developer to change a phone number, a colour or a home page.</p></div>
+  <div class="feature-grid feature-grid--2">
+    <article class="feature-card"><i class="fa-solid fa-swatchbook"></i><h3>Everything visible is editable</h3><p>Name, legal name, tagline, domain, phone, email, address, hours, currency, tax, logos, favicon, OG image, social links, colours, fonts, radii and navigation.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-globe"></i><h3>Six locales, RTL included</h3><p>English, French, Spanish, German, Portuguese and Arabic. UI strings use gettext; content uses per-section JSON overrides.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-shield-halved"></i><h3>Operational safety</h3><p>Role-based staff access, an audit log, encrypted provider secrets, signed webhooks and a read-only demo mode.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-code-branch"></i><h3>Two buyer editions</h3><p>Dakidarts® with licence activation and Codester with no key. Both include the same product features and the same buyer controls.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-book-open"></i><h3>Documentation for non-developers</h3><p>Local and server installation, deployment, first-site checklist, payment setup, licensing and troubleshooting in plain language.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-flask"></i><h3>Tests before packaging</h3><p>Public rendering, editor save and publish, permissions, checkout, webhooks, bookings, marketing, licensing and demo mode.</p></article>
+  </div>
+  <div class="stat-strip"><div><dt>Django 5.2</dt><dd>modern Python stack</dd></div><div><dt>SQLite + PostgreSQL</dt><dd>development to production</dd></div><div><dt>S3 + CloudFront</dt><dd>media option</dd></div><div><dt>No build step</dt><dd>edit, save, deploy</dd></div></div>
+</div></section>
+<section class="cta-band"><div class="container">
+  <div><h2>See the surfaces, then read the manual.</h2><p>The gallery is captured from this running build with seeded demo content. The installation guide starts from the archive a buyer receives.</p></div>
+  <div class="hero-actions"><a class="btn btn-primary" href="screenshots.html">Open the gallery</a><a class="btn btn-outline" href="editions.html">Compare editions</a></div>
+</div></section>
+</main>
+<dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightboxTitle">
+  <div class="lightbox__bar"><span class="lightbox__title" id="lightboxTitle">Screenshot</span><div class="lightbox__actions"><button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left"></i></button><button class="lightbox__btn" type="button" data-lightbox-next aria-label="Next screenshot"><i class="fa-solid fa-chevron-right"></i></button><button class="lightbox__btn" type="button" data-lightbox-close aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button></div></div>
+  <div class="lightbox__stage"><img data-lightbox-image src="" alt=""><p class="lightbox__caption" data-lightbox-caption></p></div>
+</dialog>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Going live</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span></div></footer>
+<script src="assets/docs.js"></script>
+</body>
+</html>

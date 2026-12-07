@@ -2,7 +2,10 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://repcar.dakidarts.com/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
 <url><loc>https://repcar.dakidarts.com/overview.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://repcar.dakidarts.com/features.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://repcar.dakidarts.com/installation.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://repcar.dakidarts.com/first-site.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+<url><loc>https://repcar.dakidarts.com/editions.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://repcar.dakidarts.com/content-studio.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://repcar.dakidarts.com/dashboard.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 <url><loc>https://repcar.dakidarts.com/services.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>

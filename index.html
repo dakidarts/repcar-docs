@@ -18,9 +18,9 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-inner">
-  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu"><i class="fa-solid fa-bars"></i></button>
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="primaryNav" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
-  <nav class="topnav" aria-label="Primary"><a href="overview.html" class="">Overview</a><a href="content-studio.html" class="">Content Studio</a><a href="payments.html" class="">Payments</a><a href="licensing.html" class="">Licensing</a><a href="deployment.html" class="">Deploy</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <nav class="topnav" id="primaryNav" aria-label="Primary"><a href="features.html" class="">Features</a><a href="installation.html" class="">Install</a><a href="content-studio.html" class="">Content Studio</a><a href="editions.html" class="">Editions</a><a href="deployment.html" class="">Going live</a><a href="screenshots.html" class="">Screenshots</a></nav>
   <div class="top-actions">
     <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
     <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -31,38 +31,96 @@
 <section class="hero"><div class="container">
   <div>
     <span class="eyebrow"><i class="fa-solid fa-wrench"></i> Django 5.2 · automotive service platform</span>
-    <h1>Run the workshop.<br>Not another admin panel.</h1>
-    <p>RepCar is the complete Django template behind a working independent auto shop: editable pages, a service workbench, commerce, payments, marketing, support and six locales — already wired.</p>
-    <div class="hero-actions"><a class="btn btn-primary" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Open the live demo <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-outline" href="installation.html">Install RepCar</a><a class="btn btn-outline" href="content-studio.html">Tour Content Studio</a></div>
-    <dl class="hero-stats"><div><dt>53</dt><dd>editor sections</dd></div><div><dt>6</dt><dd>locales incl. RTL</dd></div><div><dt>3</dt><dd>payment gateways</dd></div></dl>
+    <h1>The workshop site.<br>The back office.<br>The money path.</h1>
+    <p>RepCar is a complete Django application for an independent auto shop: visual pages, a service workbench, commerce, payments, marketing, support and six locales. Launch the demo, open the editor, change the business — without touching Python.</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Open the live demo <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-outline" href="features.html">See all features</a><a class="btn btn-outline" href="installation.html">Install RepCar</a></div>
+    <div class="hero-proof"><span><i class="fa-solid fa-check"></i> 55 editor sections</span><span><i class="fa-solid fa-check"></i> Stripe, PayPal, Flutterwave</span><span><i class="fa-solid fa-check"></i> 6 locales incl. RTL</span><span><i class="fa-solid fa-check"></i> Dakidarts® and Codester</span></div>
   </div>
-  <div class="browser-frame"><div class="browser-bar"><i class="fa-solid fa-lock"></i>demo-repcar.dakidarts.com</div><img src="assets/screens/home.jpg" alt="RepCar public home page" width="1440" height="1000"></div>
+  <figure class="browser-frame" style="margin:0"><div class="browser-bar"><i class="fa-solid fa-lock"></i>demo-repcar.dakidarts.com</div><img src="assets/screens/home.jpg" alt="RepCar public home page" width="2000" height="1400"></figure>
 </div></section>
+
 <section class="landing-section"><div class="container">
-  <div class="section-head"><span class="eyebrow">What ships</span><h2>The hard parts are already finished.</h2><p>Not a UI kit with a README. A usable workshop platform with the data model, services, consoles, money paths and operator tooling in place.</p></div>
+  <div class="section-head"><span class="eyebrow">Built for the whole business</span><h2>Not a theme. A working workshop platform.</h2><p>Most templates stop at the marketing page. RepCar continues into the booking queue, the job card, the estimate, the invoice and the payment webhook.</p></div>
   <div class="feature-grid">
-    <article class="feature-card"><i class="fa-solid fa-pen-ruler"></i><h3>Shopify-style Content Studio</h3><p>Left rail, live iframe, right inspector, repeaters, device sizes, drafts, revisions, media and translations.</p></article>
-    <article class="feature-card"><i class="fa-solid fa-screwdriver-wrench"></i><h3>A real service workbench</h3><p>Bookings, SLA, appointments, job cards, parts, time, notes, estimates and invoices.</p></article>
-    <article class="feature-card"><i class="fa-solid fa-credit-card"></i><h3>Money paths included</h3><p>Stripe, PayPal and Flutterwave v4 with signed, idempotent webhooks and hosted invoices.</p></article>
-    <article class="feature-card"><i class="fa-solid fa-bullhorn"></i><h3>Marketing studio</h3><p>Newsletter, segments, Email Studio, campaigns, SMTP/API providers and tracking.</p></article>
-    <article class="feature-card"><i class="fa-solid fa-database"></i><h3>First-party telemetry</h3><p>Page views, searches, conversion, revenue and booking analytics without a third-party script.</p></article>
-    <article class="feature-card"><i class="fa-solid fa-globe"></i><h3>Six locales, RTL ready</h3><p>English, French, Spanish, German, Portuguese and Arabic with manual UI translations.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-pen-ruler"></i><h3>Shopify-style editor</h3><p>Left rail, live iframe, right inspector, repeaters, device sizes, drafts, revisions, media and per-language overrides.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Service workbench</h3><p>Bookings, SLA, appointments, job cards, parts, time, notes, inspections, estimates and invoices.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-credit-card"></i><h3>Money paths included</h3><p>Stripe Checkout, PayPal Orders v2 and Flutterwave v4 with signed, idempotent webhooks and hosted invoices.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-bullhorn"></i><h3>Marketing studio</h3><p>Newsletter double opt-in, segments, Email Studio, campaigns, SMTP/API providers and tracking.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-chart-line"></i><h3>First-party telemetry</h3><p>Page views, searches, conversion, revenue and booking analytics from your own database. No third-party tracker required.</p></article>
+    <article class="feature-card"><i class="fa-solid fa-globe"></i><h3>Six locales, RTL ready</h3><p>English, French, Spanish, German, Portuguese and Arabic with manually written UI catalogues.</p></article>
   </div>
 </div></section>
-<section class="landing-section" style="background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)"><div class="container">
-  <div class="section-head"><span class="eyebrow">Product tour</span><h2>Running demo, not mockups.</h2><p>Every screenshot is the seeded build. No invented charts.</p></div>
-  <div class="shot-grid">
-    <figure class="shot-card"><img src="assets/screens/studio.jpg" alt="Content Studio"><figcaption><strong>Content Studio</strong><span>Page structure, live preview and inspector.</span></figcaption></figure>
-    <figure class="shot-card"><img src="assets/screens/dashboard.jpg" alt="Space dashboard"><figcaption><strong>Space dashboard</strong><span>Revenue, bookings, traffic and health.</span></figcaption></figure>
-    <figure class="shot-card"><img src="assets/screens/shop.jpg" alt="Shop"><figcaption><strong>Shop</strong><span>Photography-led catalogue.</span></figcaption></figure>
-    <figure class="shot-card"><img src="assets/screens/auth.jpg" alt="Sign in"><figcaption><strong>Auth</strong><span>Split layout with secure account context.</span></figcaption></figure>
+
+<section class="landing-section section-muted"><div class="container">
+  <div class="split-feature">
+    <figure class="split-media" style="margin:0"><img src="assets/screens/studio.jpg" alt="Content Studio with sections, live preview and inspector" loading="lazy"><figcaption>The editor that ships with the site: sections, live preview, inspector, publish.</figcaption></figure>
+    <div class="split-copy"><span class="eyebrow">Content Studio</span><h2>Rebuild a page in an afternoon.</h2><p>Every public page is a database record made of sections. Change the hero, reorder the services, add a testimonial band and publish when it is ready. The live page stays untouched while you work on a draft.</p><ul class="check-list"><li><i class="fa-solid fa-check"></i><span><strong>Three-column workspace</strong> with click-to-select preview and grouped fields.</span></li><li><i class="fa-solid fa-check"></i><span><strong>Drafts and revisions</strong> so a bad edit never becomes the live page.</span></li><li><i class="fa-solid fa-check"></i><span><strong>Media, icons and links</strong> with a picker instead of path typing.</span></li><li><i class="fa-solid fa-check"></i><span><strong>Per-language content</strong> overrides without duplicating the page.</span></li></ul><a class="btn btn-primary" href="content-studio.html">Tour the editor <i class="fa-solid fa-arrow-right"></i></a></div>
+  </div>
+  <div class="split-feature split-feature--flip">
+    <figure class="split-media" style="margin:0"><img src="assets/screens/workorder.jpg" alt="Job card with parts, labour, notes and totals" loading="lazy"><figcaption>A job card with real parts, labour, tax and invoice handoff.</figcaption></figure>
+    <div class="split-copy"><span class="eyebrow">Workshop</span><h2>From booking to invoice, one record.</h2><p>The public booking form creates a request. Staff convert it into an appointment and a job card, add parts and labour, then create an invoice from the same work. No re-typing the vehicle or the customer.</p><ul class="check-list"><li><i class="fa-solid fa-check"></i><span>Response SLA, priority, source and assigned advisor.</span></li><li><i class="fa-solid fa-check"></i><span>Parts, tasks, time entries, internal notes and inspection.</span></li><li><i class="fa-solid fa-check"></i><span>Totals recalculate from parts and labour, discount and tax.</span></li><li><i class="fa-solid fa-check"></i><span>Hosted invoice with a public payment page.</span></li></ul><a class="btn btn-primary" href="services.html">See the service workspace</a></div>
+  </div>
+  <div class="split-feature">
+    <figure class="split-media" style="margin:0"><img src="assets/screens/dashboard.jpg" alt="Space dashboard with revenue, bookings and operational health" loading="lazy"><figcaption>The console: revenue, bookings, traffic and provider health in one view.</figcaption></figure>
+    <div class="split-copy"><span class="eyebrow">Space console</span><h2>A back office staff can actually use.</h2><p>Navy sidebar, quiet surfaces, real counts and paginated lists. Purpose-built console components with RepCar colours, Font Awesome icons and light/dark themes. No Django admin screens.</p><ul class="check-list"><li><i class="fa-solid fa-check"></i><span>Bookings, orders, job cards, invoices and estimates.</span></li><li><i class="fa-solid fa-check"></i><span>Products, inventory, coupons and moderated reviews.</span></li><li><i class="fa-solid fa-check"></i><span>Email Studio, campaigns, support inbox and media library.</span></li><li><i class="fa-solid fa-check"></i><span>Settings, users, audit log, system health and licence status.</span></li></ul><a class="btn btn-primary" href="dashboard.html">Tour the console</a></div>
   </div>
 </div></section>
-<section class="hero" style="padding:3rem 0"><div class="container" style="grid-template-columns:1fr">
-  <div><span class="eyebrow" style="color:#ffd7a8">Start now</span><h2 style="color:#fff">Clone, seed, publish.</h2><p>Read the manual, run the demo, then rebuild the home page in the Content Studio.</p><div class="hero-actions"><a class="btn btn-primary" href="installation.html">Installation guide</a><a class="btn btn-outline" href="deployment.html">Deployment</a></div></div>
+
+<section class="landing-section"><div class="container">
+  <div class="section-head"><span class="eyebrow">Product tour</span><h2>Captured from the running build.</h2><p>These are not mockups. Every screenshot comes from the seeded demo with the same code that ships in the archive.</p></div>
+  <div class="shot-grid shot-grid--3">
+    <figure class="shot-card"><img src="assets/screens/services.jpg" alt="Services page" loading="lazy"><figcaption><strong>Services</strong><span>Categories, comparisons and a booking rail.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/shop.jpg" alt="Shop" loading="lazy"><figcaption><strong>Shop</strong><span>Photography-led catalogue with filters.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/booking.jpg" alt="Booking" loading="lazy"><figcaption><strong>Booking</strong><span>Vehicle, service, slot and contact in one request.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/media.jpg" alt="Media library" loading="lazy"><figcaption><strong>Media library</strong><span>Folders, dimensions and usage.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/emails.jpg" alt="Email Studio" loading="lazy"><figcaption><strong>Email Studio</strong><span>Blocks, live preview and compiled HTML.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/invoice.jpg" alt="Public invoice" loading="lazy"><figcaption><strong>Invoice</strong><span>Line items and a hosted payment page.</span></figcaption></figure>
+  </div>
+  <p style="margin-top:1rem"><a class="btn btn-outline" href="screenshots.html">Open the full gallery <i class="fa-solid fa-arrow-right"></i></a></p>
+</div></section>
+
+<section class="landing-section section-muted"><div class="container">
+  <div class="section-head"><span class="eyebrow">Editions</span><h2>Buy the edition that matches the licence.</h2><p>The product is the same. The runtime behaviour around licensing is not. Pick the archive you purchased and follow its guide.</p></div>
+  <div class="edition-grid">
+    <article class="edition-card edition-card--featured"><span class="edition-tag"><i class="fa-solid fa-key"></i> Dakidarts®</span><h3>Licence enforced</h3><p>Sold on dakidarts.com. LicenseHub activation binds the installation to the domain in production.</p><ul><li><i class="fa-solid fa-check"></i> Activation and certificate verification</li><li><i class="fa-solid fa-check"></i> Public 402 screen until valid</li><li><i class="fa-solid fa-check"></i> Same features and updates</li></ul><a class="btn btn-primary" href="editions.html">Compare editions</a></article>
+    <article class="edition-card"><span class="edition-tag"><i class="fa-solid fa-bag-shopping"></i> Codester</span><h3>No licence calls</h3><p>Sold on Codester. The middleware returns immediately; there is no activation screen or outbound licence request.</p><ul><li><i class="fa-solid fa-check"></i> No key required</li><li><i class="fa-solid fa-check"></i> Identical product features</li><li><i class="fa-solid fa-check"></i> Offline-friendly deployment</li></ul><a class="btn btn-outline" href="editions.html#codester">Codester details</a></article>
+    <article class="edition-card"><span class="edition-tag"><i class="fa-solid fa-flask"></i> Demo</span><h3>Read-only showcase</h3><p>For a public product demo. Visitors can browse and explore, but every write path is blocked by middleware.</p><ul><li><i class="fa-solid fa-check"></i> No real customer data</li><li><i class="fa-solid fa-check"></i> Safe for public traffic</li><li><i class="fa-solid fa-check"></i> Separate demo notice</li></ul><a class="btn btn-outline" href="editions.html#demo">Demo details</a></article>
+  </div>
+</div></section>
+
+<section class="landing-section"><div class="container">
+  <div class="section-head"><span class="eyebrow">From purchase to live</span><h2>Four steps, documented in plain language.</h2><p>You do not need to be a Django expert. The manual explains the terminal commands, the environment file and the production server one step at a time.</p></div>
+  <div class="steps-grid">
+    <article class="step-card"><div class="step-card__num">1</div><h3>Unzip and verify</h3><p>Check the SHA-256 checksum and extract the archive for your edition.</p></article>
+    <article class="step-card"><div class="step-card__num">2</div><h3>Run locally</h3><p>Create a virtual environment, install requirements, migrate and seed.</p></article>
+    <article class="step-card"><div class="step-card__num">3</div><h3>Rebrand</h3><p>Replace the brand, colours, pages, catalog and demo accounts in the console.</p></article>
+    <article class="step-card"><div class="step-card__num">4</div><h3>Deploy</h3><p>PostgreSQL, Gunicorn, Nginx, HTTPS, email, payments and backups.</p></article>
+  </div>
+  <p style="margin-top:1.2rem"><a class="btn btn-primary" href="installation.html">Start the installation guide</a> <a class="btn btn-outline" href="first-site.html">First-site checklist</a></p>
+</div></section>
+
+<section class="landing-section section-muted"><div class="container">
+  <div class="section-head"><span class="eyebrow">Questions buyers ask</span><h2>Before you install.</h2></div>
+  <div class="faq-list">
+    <details><summary>Can I change every page without code?</summary><p>Yes. Public pages are database records with JSON sections. The Content Studio exposes the schema fields, media pickers, SEO, navigation and per-language overrides. Template pages cover service, project, journal, product and team detail routes.</p></details>
+    <details><summary>Do I need a licence key for Codester?</summary><p>No. The Codester archive is set to <code>codester</code>, and the licence middleware returns immediately. There is no activation screen, no outbound licence call and no 402 page.</p></details>
+    <details><summary>Which payment providers work out of the box?</summary><p>Stripe Checkout, PayPal Orders v2 and Flutterwave v4. Each adapter uses real HTTP calls, encrypted secrets, signed webhooks and idempotent fulfilment. A provider is only offered at checkout when it is enabled, configured and ready.</p></details>
+    <details><summary>Can I use my own domain and branding?</summary><p>Yes. SiteSettings and ThemeSettings are the single source of truth for name, legal name, domain, contact details, logos, favicon, social links, colours, fonts, radii and SEO. No brand values are hardcoded in the templates.</p></details>
+    <details><summary>What happens to the demo content?</summary><p><code>seed_repcar</code> creates a complete starting site. Replace or delete the demo services, projects, posts, products, team, reviews, pages and accounts before launch. The first-site checklist lists every surface.</p></details>
+    <details><summary>Is there a build step for the frontend?</summary><p>No. Public and dashboard assets are checked in. Font Awesome and Bootstrap are local or CDN as in the original template. The editor and dashboard use plain JavaScript, not a framework.</p></details>
+  </div>
+</div></section>
+
+<section class="cta-band"><div class="container">
+  <div><h2>Open the demo. Then read the manual.</h2><p>Click through the public site, the editor, the workshop and the shop. When you are ready, the installation guide starts from the archive you received.</p></div>
+  <div class="hero-actions"><a class="btn btn-primary" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a class="btn btn-outline" href="installation.html">Installation guide</a></div>
 </div></section>
 </main>
-<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Deploy</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a></span></div></footer>
+<dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightboxTitle">
+  <div class="lightbox__bar"><span class="lightbox__title" id="lightboxTitle">Screenshot</span><div class="lightbox__actions"><button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left"></i></button><button class="lightbox__btn" type="button" data-lightbox-next aria-label="Next screenshot"><i class="fa-solid fa-chevron-right"></i></button><button class="lightbox__btn" type="button" data-lightbox-close aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button></div></div>
+  <div class="lightbox__stage"><img data-lightbox-image src="" alt=""><p class="lightbox__caption" data-lightbox-caption></p></div>
+</dialog>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Going live</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span></div></footer>
 <script src="assets/docs.js"></script>
 </body>
 </html>

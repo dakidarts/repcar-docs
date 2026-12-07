@@ -2,11 +2,11 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deployment — RepCar documentation</title>
-<meta name="description" content="The demo VPS, gunicorn, nginx and the docs host.">
+<title>Going live — RepCar documentation</title>
+<meta name="description" content="Put RepCar on a real domain with HTTPS, backups and working webhooks.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://repcar.dakidarts.com/deployment.html">
-<meta property="og:title" content="Deployment — RepCar"><meta property="og:description" content="The demo VPS, gunicorn, nginx and the docs host.">
+<meta property="og:title" content="Going live — RepCar"><meta property="og:description" content="Put RepCar on a real domain with HTTPS, backups and working webhooks.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://repcar.dakidarts.com/deployment.html">
 <meta name="theme-color" content="#0b2154">
 <link rel="icon" href="assets/favicon.svg">
@@ -18,9 +18,9 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-inner">
-  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu"><i class="fa-solid fa-bars"></i></button>
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsSidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
-  <nav class="topnav" aria-label="Primary"><a href="overview.html" class="">Overview</a><a href="content-studio.html" class="">Content Studio</a><a href="payments.html" class="">Payments</a><a href="licensing.html" class="">Licensing</a><a href="deployment.html" class="active">Deploy</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <nav class="topnav" id="primaryNav" aria-label="Primary"><a href="features.html" class="">Features</a><a href="installation.html" class="">Install</a><a href="content-studio.html" class="">Content Studio</a><a href="editions.html" class="">Editions</a><a href="deployment.html" class="active">Going live</a><a href="screenshots.html" class="">Screenshots</a></nav>
   <div class="top-actions">
     <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
     <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -28,39 +28,229 @@
   </div>
 </div></header>
 <main id="main"><div class="docs-layout">
-  <aside class="docs-sidebar" aria-label="Documentation">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation">
     <div class="docs-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search the manual…" aria-label="Search documentation" data-docs-search></div>
-    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="installation.html" class="">Installation</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Distribution</a><a href="deployment.html" class="active">Deployment</a><a href="i18n.html" class="">Internationalisation</a><a href="testing.html" class="">Testing</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
+    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="features.html" class="">Features</a><a href="installation.html" class="">Installation</a><a href="first-site.html" class="">First site checklist</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="editions.html" class="">Editions</a><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Package contents</a><a href="deployment.html" class="active">Going live</a><a href="i18n.html" class="">Languages</a><a href="testing.html" class="">Launch checklist</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
   </aside>
   <main class="docs-main"><article>
-<h1>Deployment</h1>
-<table><thead><tr><th>Target</th><th>Value</th></tr></thead><tbody>
-<tr><td>App directory</td><td><code>/home/dakid/djapps/repcar</code></td></tr>
-<tr><td>Gunicorn</td><td><code>127.0.0.1:8067</code></td></tr>
-<tr><td>Demo</td><td><code>https://demo-repcar.dakidarts.com</code></td></tr>
-<tr><td>Docs</td><td><code>https://repcar.dakidarts.com</code></td></tr>
-</tbody></table>
-<h2>Provision</h2>
-<pre><code>bash deploy/demo/prepare.sh</code></pre>
-<p>Copies the repo, creates the venv, installs requirements, migrates, collects static, seeds, installs the systemd unit and starts gunicorn.</p>
-<h2>Nginx</h2>
-<pre><code>sudo cp deploy/nginx-demo-repcar.conf /etc/nginx/sites-available/repcar-demo
-sudo ln -s /etc/nginx/sites-available/repcar-demo /etc/nginx/sites-enabled/
-sudo nginx -t &amp;&amp; sudo systemctl reload nginx
-sudo certbot --nginx -d demo-repcar.dakidarts.com</code></pre>
-<h2>Docs</h2>
-<p>Publish this <code>documentations/</code> folder to <code>/home/dakid/djapps/repcar-docs</code> and enable <code>deploy/nginx-docs-repcar.conf</code>.</p>
-<h2>Storage</h2>
-<p>Set <code>USE_S3_MEDIA=1</code>, bucket, region, keys and <code>AWS_CLOUDFRONT_DOMAIN</code> in <code>.env</code>. Django switches to S3 storage without a migration. CloudFront becomes the public media domain.</p>
-<h2>Backups and health</h2>
+<h1>Going live</h1>
+<p class="lead">This guide takes a working local install to a public HTTPS site: a Linux server, PostgreSQL, Gunicorn, Nginx, a real domain and backups. If your hosting provider offers a managed Python host, use their equivalent controls and keep the same checklist.</p>
+<div class="callout"><i class="fa-solid fa-circle-info"></i><div><strong>Before you start.</strong> Finish the <a href="installation.html">local installation</a>, replace the demo content and complete the <a href="first-site.html">first-site checklist</a>. Deploying unfinished content only creates a public demo.</div></div>
+
+<h2 id="architecture">1. How the pieces fit</h2>
+<pre><code>Browser
+  │ HTTPS 443
+  ▼
+Nginx  ── /static/ ──► staticfiles/
+  │      ── /media/  ──► media/ or S3/CloudFront
+  ▼
+Gunicorn 127.0.0.1:8000
+  ▼
+Django (RepCar) ──► PostgreSQL
+                ──► SMTP / payment APIs
+                ──► LicenseHub (Dakidarts® only)</code></pre>
+<p>Nginx accepts public traffic and serves files. Gunicorn runs the application on a private port. PostgreSQL stores the business data. Only Nginx is exposed to the internet.</p>
+
+<h2 id="requirements">2. What you need</h2>
 <ul>
-<li><code>/health/</code> checks database and cache.</li>
-<li>Back up SQLite/PostgreSQL and media (or enable S3 versioning).</li>
-<li>Review Space → System health, webhook events and the audit log.</li>
+<li>Ubuntu 24.04 LTS or a comparable Linux server, 2 GB RAM minimum (4 GB comfortable).</li>
+<li>A domain or subdomain, for example <code>shop.example.com</code>.</li>
+<li>DNS access to point an <code>A</code> record at the server IP.</li>
+<li>SSH access and a non-root user with sudo.</li>
+<li>The RepCar archive for your package and its checksum.</li>
 </ul>
+<pre><code>sudo apt update
+sudo apt install python3.12 python3.12-venv python3-pip postgresql nginx certbot python3-certbot-nginx rsync curl</code></pre>
+
+<h2 id="dns">3. Point DNS first</h2>
+<p>Create an <code>A</code> record for the domain and confirm it resolves to the server before requesting a certificate:</p>
+<pre><code>dig +short shop.example.com</code></pre>
+
+<h2 id="upload">4. Create the app user and upload the archive</h2>
+<pre><code>sudo adduser --system --group --home /home/repcar repcar
+sudo mkdir -p /home/repcar/apps
+sudo chown -R repcar:repcar /home/repcar</code></pre>
+<p>From your computer:</p>
+<pre><code>scp repcar-codester-1.0.0.zip repcar-codester-1.0.0.zip.sha256 repcar@SERVER_IP:/home/repcar/apps/</code></pre>
+<p>On the server, verify and extract:</p>
+<pre><code>cd /home/repcar/apps
+sha256sum -c repcar-codester-1.0.0.zip.sha256
+unzip repcar-codester-1.0.0.zip
+mv repcar-codester app
+cd app</code></pre>
+
+<h2 id="venv">5. Install Python dependencies</h2>
+<pre><code>python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt</code></pre>
+
+<h2 id="postgres">6. Create the PostgreSQL database</h2>
+<pre><code>sudo -u postgres psql
+CREATE DATABASE repcar;
+CREATE USER repcar WITH ENCRYPTED PASSWORD 'use-a-long-password';
+ALTER ROLE repcar SET client_encoding TO 'utf8';
+ALTER ROLE repcar SET default_transaction_isolation TO 'read committed';
+ALTER ROLE repcar SET timezone TO 'UTC';
+GRANT ALL PRIVILEGES ON DATABASE repcar TO repcar;
+\q</code></pre>
+<p>PostgreSQL 15+ also needs schema ownership:</p>
+<pre><code>sudo -u postgres psql -d repcar -c "GRANT ALL ON SCHEMA public TO repcar;"</code></pre>
+
+<h2 id="env">7. Write the production environment file</h2>
+<pre><code>cp .env.example .env
+nano .env</code></pre>
+<p>At minimum:</p>
+<pre><code>DJANGO_SECRET_KEY=PASTE_A_LONG_RANDOM_VALUE
+DJANGO_DEBUG=0
+DJANGO_ALLOWED_HOSTS=shop.example.com
+DJANGO_CSRF_TRUSTED_ORIGINS=https://shop.example.com
+DJANGO_TIMEZONE=America/New_York
+
+REPCAR_EDITION=codester
+REPCAR_LICENSE_ENFORCED=0
+REPCAR_DEMO_MODE=0
+
+POSTGRES_DB=repcar
+POSTGRES_USER=repcar
+POSTGRES_PASSWORD=THE_SAME_PASSWORD_AS_ABOVE
+POSTGRES_HOST=127.0.0.1
+POSTGRES_PORT=5432
+
+DEFAULT_FROM_EMAIL=RepCar &lt;hello@example.com&gt;</code></pre>
+<p>Use the package named in your archive. For a Dakidarts® install, activate the licence after the site is reachable on HTTPS. Never paste <code>.env</code> into a ticket or commit it to version control.</p>
+<pre><code>chmod 600 .env</code></pre>
+
+<h2 id="migrate">8. Migrate, seed and collect static</h2>
+<pre><code>source .venv/bin/activate
+python manage.py migrate --noinput
+python manage.py seed_repcar
+python manage.py collectstatic --noinput</code></pre>
+<p>The first seed creates the demo content and accounts. Replace them before launch. On later deploys, skip <code>seed_repcar</code> unless you deliberately want to restore missing seeded records.</p>
+<pre><code>chmod -R u+rwX,g+rX staticfiles media
+sudo usermod -aG repcar www-data</code></pre>
+
+<h2 id="gunicorn">9. Run Gunicorn with systemd</h2>
+<p>Create <code>/etc/systemd/system/repcar.service</code>:</p>
+<pre><code>[Unit]
+Description=RepCar Gunicorn
+After=network.target
+
+[Service]
+Type=notify
+User=repcar
+Group=www-data
+WorkingDirectory=/home/repcar/apps/app
+EnvironmentFile=/home/repcar/apps/app/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/repcar/apps/app/.venv/bin/gunicorn config.wsgi:application \
+    --workers 3 \
+    --bind 127.0.0.1:8000 \
+    --timeout 90 \
+    --access-logfile - \
+    --error-logfile -
+Restart=always
+
+[Install]
+WantedBy=multi-user.target</code></pre>
+<pre><code>sudo systemctl daemon-reload
+sudo systemctl enable --now repcar
+sudo systemctl status repcar</code></pre>
+<p>Three workers are enough for a workshop site. Increase only after measuring memory and traffic.</p>
+
+<h2 id="nginx">10. Put Nginx in front</h2>
+<pre><code>server {
+    listen 80;
+    server_name shop.example.com;
+    client_max_body_size 20m;
+
+    location /static/ { alias /home/repcar/apps/app/staticfiles/; }
+    location /media/  { alias /home/repcar/apps/app/media/; }
+
+    location / {
+        proxy_pass http://127.0.0.1:8000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}</code></pre>
+<pre><code>sudo ln -s /etc/nginx/sites-available/repcar /etc/nginx/sites-enabled/repcar
+sudo nginx -t
+sudo systemctl reload nginx
+sudo certbot --nginx -d shop.example.com</code></pre>
+<p>After HTTPS works, add <code>SECURE_PROXY_SSL_HEADER</code> handling if your host requires it and confirm <code>DJANGO_CSRF_TRUSTED_ORIGINS</code> uses the HTTPS origin.</p>
+
+<h2 id="storage">11. Media storage</h2>
+<p>Local media is fine for one server. For multiple app servers or a CDN, configure the S3 and CloudFront values in <code>.env</code>, move the existing media, then test an upload and a public image URL. Keep the bucket private except for the intended public assets.</p>
+
+<h2 id="webhooks">12. Webhooks and email</h2>
+<ol>
+<li>Open <strong>Space → Settings → Payments</strong> and save each provider in test mode first.</li>
+<li>Copy the webhook URL shown next to the provider into that provider's dashboard.</li>
+<li>Run the console connection test, then pay a sandbox invoice and confirm the ledger shows a valid signature.</li>
+<li>Switch the provider to live only when the sandbox path works end to end.</li>
+<li>Open <strong>Settings → Email</strong>, save the provider, run the connection test and send a real message.</li>
+</ol>
+
+<h2 id="updates">13. Deploy an update</h2>
+<pre><code>cd /home/repcar/apps
+# back up the database and media first
+unzip repcar-codester-1.0.1.zip
+rsync -a --exclude '.env' --exclude 'db.sqlite3' --exclude 'media' repcar-codester/ app/
+cd app
+source .venv/bin/activate
+pip install -r requirements.txt
+python manage.py migrate --noinput
+python manage.py collectstatic --noinput
+sudo systemctl restart repcar</code></pre>
+<p>Check the public home page, sign-in, Content Studio save/publish, checkout and one payment webhook after every deploy.</p>
+
+<h2 id="scheduled">14. Scheduled work</h2>
+<p>RepCar ships management commands for recurring work. Run them from cron, systemd timers or your host's scheduler. Always <code>cd</code> into the app directory and use the virtual environment.</p>
+<pre><code># every 15 minutes: scheduled campaigns and queued sends
+*/15 * * * * cd /home/repcar/apps/app && .venv/bin/python manage.py send_scheduled_campaigns
+
+# daily at 08:00: appointment reminders for the next day
+0 8 * * * cd /home/repcar/apps/app && .venv/bin/python manage.py send_appointment_reminders
+
+# weekly: service-due reminders
+0 9 * * 1 cd /home/repcar/apps/app && .venv/bin/python manage.py send_service_reminders
+
+# nightly: analytics rollups and notification digests
+10 0 * * * cd /home/repcar/apps/app && .venv/bin/python manage.py build_daily_metrics
+0 7 * * * cd /home/repcar/apps/app && .venv/bin/python manage.py send_notification_digests
+
+# daily: licence revalidation for Dakidarts®
+0 6 * * * cd /home/repcar/apps/app && .venv/bin/python manage.py validate_license</code></pre>
+<p>Run each command once by hand after launch, then check the log after the first scheduled run. A silent cron is usually a missing environment file or the wrong working directory.</p>
+
+<h2 id="backups">15. Backups and monitoring</h2>
+<ul>
+<li>Run <code>pg_dump</code> daily, encrypt the dump and copy it off the server.</li>
+<li>Back up <code>media/</code> or version the S3 bucket.</li>
+<li>Keep the last two releases so a rollback is a directory swap and a restart.</li>
+<li>Monitor disk space, Gunicorn memory, HTTPS expiry and failed payment webhooks.</li>
+<li>Test a restore before you need one.</li>
+</ul>
+
+<h2 id="troubleshooting">Common production problems</h2>
+<div class="table-scroll"><table><thead><tr><th>Symptom</th><th>What to check</th></tr></thead><tbody>
+<tr><td>502 Bad Gateway</td><td><code>sudo systemctl status repcar</code>; Gunicorn must be listening on the private port.</td></tr>
+<tr><td>DisallowedHost</td><td>Add the exact host to <code>DJANGO_ALLOWED_HOSTS</code>, without <code>https://</code>.</td></tr>
+<tr><td>CSRF verification failed</td><td>Set <code>DJANGO_CSRF_TRUSTED_ORIGINS</code> to the full HTTPS origin.</td></tr>
+<tr><td>Static files missing</td><td>Run <code>collectstatic</code> and confirm Nginx points at <code>staticfiles/</code>.</td></tr>
+<tr><td>Uploads fail</td><td>Raise <code>client_max_body_size</code>, check folder ownership and the storage credentials.</td></tr>
+<tr><td>Webhook signature invalid</td><td>Use the raw request body, the correct signing secret and the live/test mode that matches the key.</td></tr>
+<tr><td>Licence 402</td><td>Activate the key on the final domain, or contact support if the domain changed.</td></tr>
+</tbody></table></div>
 </article></main>
 </div></main>
-<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Deploy</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a></span></div></footer>
+<dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightboxTitle">
+  <div class="lightbox__bar"><span class="lightbox__title" id="lightboxTitle">Screenshot</span><div class="lightbox__actions"><button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left"></i></button><button class="lightbox__btn" type="button" data-lightbox-next aria-label="Next screenshot"><i class="fa-solid fa-chevron-right"></i></button><button class="lightbox__btn" type="button" data-lightbox-close aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button></div></div>
+  <div class="lightbox__stage"><img data-lightbox-image src="" alt=""><p class="lightbox__caption" data-lightbox-caption></p></div>
+</dialog>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Going live</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span></div></footer>
 <script src="assets/docs.js"></script>
 </body>
 </html>

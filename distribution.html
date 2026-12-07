@@ -2,11 +2,11 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Distribution — RepCar documentation</title>
-<meta name="description" content="Build the Dakid Arts, Codester and demo archives.">
+<title>Package contents — RepCar documentation</title>
+<meta name="description" content="What is in your download, how to verify it and how to keep it safe.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://repcar.dakidarts.com/distribution.html">
-<meta property="og:title" content="Distribution — RepCar"><meta property="og:description" content="Build the Dakid Arts, Codester and demo archives.">
+<meta property="og:title" content="Package contents — RepCar"><meta property="og:description" content="What is in your download, how to verify it and how to keep it safe.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://repcar.dakidarts.com/distribution.html">
 <meta name="theme-color" content="#0b2154">
 <link rel="icon" href="assets/favicon.svg">
@@ -18,9 +18,9 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-inner">
-  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu"><i class="fa-solid fa-bars"></i></button>
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="docsSidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
   <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
-  <nav class="topnav" aria-label="Primary"><a href="overview.html" class="">Overview</a><a href="content-studio.html" class="">Content Studio</a><a href="payments.html" class="">Payments</a><a href="licensing.html" class="">Licensing</a><a href="deployment.html" class="">Deploy</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <nav class="topnav" id="primaryNav" aria-label="Primary"><a href="features.html" class="">Features</a><a href="installation.html" class="">Install</a><a href="content-studio.html" class="">Content Studio</a><a href="editions.html" class="">Editions</a><a href="deployment.html" class="">Going live</a><a href="screenshots.html" class="">Screenshots</a></nav>
   <div class="top-actions">
     <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
     <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
@@ -28,33 +28,61 @@
   </div>
 </div></header>
 <main id="main"><div class="docs-layout">
-  <aside class="docs-sidebar" aria-label="Documentation">
+  <aside class="docs-sidebar" id="docsSidebar" aria-label="Documentation">
     <div class="docs-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search the manual…" aria-label="Search documentation" data-docs-search></div>
-    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="installation.html" class="">Installation</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="active">Distribution</a><a href="deployment.html" class="">Deployment</a><a href="i18n.html" class="">Internationalisation</a><a href="testing.html" class="">Testing</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
+    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="features.html" class="">Features</a><a href="installation.html" class="">Installation</a><a href="first-site.html" class="">First site checklist</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="editions.html" class="">Editions</a><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="active">Package contents</a><a href="deployment.html" class="">Going live</a><a href="i18n.html" class="">Languages</a><a href="testing.html" class="">Launch checklist</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
   </aside>
   <main class="docs-main"><article>
-<h1>Distribution</h1>
-<pre><code>python3 scripts/build_distribution.py</code></pre>
-<p>The builder copies the source without <code>.venv</code>, database, media, staticfiles, caches or this docs site. It rewrites <code>config/edition.py</code> and <code>.env.example</code>, adds <code>distribution.json</code> and writes SHA-256 checksums.</p>
-<table><thead><tr><th>Archive</th><th>Licence</th><th>Demo</th></tr></thead><tbody>
-<tr><td><code>repcar-dakidarts-1.0.0.zip</code></td><td>Enforced in production</td><td>No</td></tr>
-<tr><td><code>repcar-codester-1.0.0.zip</code></td><td>None</td><td>No</td></tr>
-<tr><td><code>repcar-demo-1.0.0.zip</code></td><td>None</td><td>Read-only</td></tr>
-</tbody></table>
-<h2>Release checklist</h2>
+<h1>What is in your download</h1>
+<p class="lead">Your RepCar archive contains the complete public site, staff console, Content Studio and every connected app. This page explains what each folder is for, how to verify a download and what to back up before an update.</p>
+
+<h2 id="folders">The folders that matter</h2>
+<div class="table-scroll"><table><thead><tr><th>Folder or file</th><th>What it does</th><th>Edit it?</th></tr></thead><tbody>
+<tr><td><code>apps/</code></td><td>Accounts, pages, catalogue, shop, payments, marketing, support, analytics and licensing.</td><td>No</td></tr>
+<tr><td><code>config/</code></td><td>Application settings, URL routing and the production overlay.</td><td>Only with a developer</td></tr>
+<tr><td><code>templates/</code></td><td>The page shells and Content Studio section templates.</td><td>No — use the Content Studio</td></tr>
+<tr><td><code>static/</code></td><td>The public design system, dashboard assets and images.</td><td>No — upload brand assets in the console</td></tr>
+<tr><td><code>locale/</code></td><td>The six interface language catalogues.</td><td>No — page content is translated in the studio</td></tr>
+<tr><td><code>deploy/</code></td><td>Reference service files for a Linux server.</td><td>Yes, if you self-host</td></tr>
+<tr><td><code>.env.example</code></td><td>The environment template: domain, database, email and package settings.</td><td>Copy to <code>.env</code>, then edit</td></tr>
+<tr><td><code>distribution.json</code></td><td>The package name, version and the behaviour flags for this download.</td><td>No — it identifies the release</td></tr>
+</tbody></table></div>
+
+<h2 id="verify">Verify the download</h2>
+<p>Every archive ships with a matching checksum file. On macOS or Linux, run this in the folder that contains both files:</p>
+<pre><code>shasum -a 256 -c repcar-codester-1.0.0.zip.sha256</code></pre>
+<p>On Windows PowerShell:</p>
+<pre><code>Get-FileHash .\repcar-codester-1.0.0.zip -Algorithm SHA256</code></pre>
+<p>Compare the printed hash with the <code>.sha256</code> file. If it does not match, download the archive again before installing.</p>
+
+<h2 id="safe">Keep these safe</h2>
+<ul>
+<li><strong>Your <code>.env</code> file</strong> holds the secret key, database password and provider credentials. It is not in the archive and must never be shared.</li>
+<li><strong>The database</strong> is the business record: bookings, customers, orders, invoices, pages and settings. Back it up before every update.</li>
+<li><strong><code>media/</code></strong> holds uploaded logos, vehicle photos, product images and documents. If you use S3, back up the bucket instead.</li>
+<li><strong><code>distribution.json</code></strong> tells you which package and version is installed. Keep it when you copy a new release.</li>
+</ul>
+
+<h2 id="updates">Install an update safely</h2>
 <ol>
-<li><code>python manage.py check</code></li>
-<li><code>pytest</code></li>
-<li><code>python manage.py makemigrations --check</code></li>
-<li><code>python manage.py collectstatic --noinput</code></li>
-<li><code>python3 scripts/build_distribution.py</code></li>
-<li>Smoke-test the demo archive with <code>REPCAR_EDITION=demo</code>.</li>
-<li>Upload the archive and checksum to Dakid Arts/Codester.</li>
-<li>Deploy the demo with <code>deploy/demo/release.sh</code>.</li>
+<li>Back up the database, <code>.env</code> and media.</li>
+<li>Download the update for the same package and verify the checksum.</li>
+<li>Extract the new archive outside the live site.</li>
+<li>Copy the new code over the live code, keeping <code>.env</code>, the database and media.</li>
+<li>Install dependencies, migrate the database and collect static files.</li>
+<li>Restart the site and check the public home page, sign-in, Content Studio, checkout and one payment webhook.</li>
+<li>Keep the old release and backup until the new version has been stable for several days.</li>
 </ol>
+
+<h2 id="support">When something is missing</h2>
+<p>If a folder is absent from your archive, stop before installing. A complete package always contains <code>manage.py</code>, <code>requirements.txt</code>, <code>apps/</code>, <code>templates/</code>, <code>static/</code> and <code>distribution.json</code>. Contact the seller with the archive name and checksum result.</p>
 </article></main>
 </div></main>
-<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Deploy</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a></span></div></footer>
+<dialog class="lightbox" data-lightbox-dialog aria-labelledby="lightboxTitle">
+  <div class="lightbox__bar"><span class="lightbox__title" id="lightboxTitle">Screenshot</span><div class="lightbox__actions"><button class="lightbox__btn" type="button" data-lightbox-prev aria-label="Previous screenshot"><i class="fa-solid fa-chevron-left"></i></button><button class="lightbox__btn" type="button" data-lightbox-next aria-label="Next screenshot"><i class="fa-solid fa-chevron-right"></i></button><button class="lightbox__btn" type="button" data-lightbox-close aria-label="Close preview"><i class="fa-solid fa-xmark"></i></button></div></div>
+  <div class="lightbox__stage"><img data-lightbox-image src="" alt=""><p class="lightbox__caption" data-lightbox-caption></p></div>
+</dialog>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Going live</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakidarts®</a></span></div></footer>
 <script src="assets/docs.js"></script>
 </body>
 </html>

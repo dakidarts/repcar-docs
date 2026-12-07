@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Studio — RepCar documentation</title>
+<meta name="description" content="The visual page builder: sections, drafts, revisions, translations and pickers.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://repcar.dakidarts.com/content-studio.html">
+<meta property="og:title" content="Content Studio — RepCar"><meta property="og:description" content="The visual page builder: sections, drafts, revisions, translations and pickers.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://repcar.dakidarts.com/content-studio.html">
+<meta name="theme-color" content="#0b2154">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-inner">
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu"><i class="fa-solid fa-bars"></i></button>
+  <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
+  <nav class="topnav" aria-label="Primary"><a href="overview.html" class="">Overview</a><a href="content-studio.html" class="active">Content Studio</a><a href="payments.html" class="">Payments</a><a href="licensing.html" class="">Licensing</a><a href="deployment.html" class="">Deploy</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
+    <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    <a class="btn btn-sm btn-primary" href="https://dakidarts.com" target="_blank" rel="noopener">Buy</a>
+  </div>
+</div></header>
+<main id="main"><div class="docs-layout">
+  <aside class="docs-sidebar" aria-label="Documentation">
+    <div class="docs-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search the manual…" aria-label="Search documentation" data-docs-search></div>
+    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="installation.html" class="">Installation</a><div class="docs-group">Product</div><a href="content-studio.html" class="active">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Distribution</a><a href="deployment.html" class="">Deployment</a><a href="i18n.html" class="">Internationalisation</a><a href="testing.html" class="">Testing</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
+  </aside>
+  <main class="docs-main"><article>
+<h1>Content Studio</h1>
+<p>Every public page is a <code>cms.Page</code> with a JSON list of sections. Template pages are shared layouts for service/project/post/product/team detail and archive routes. The editor is a three-column Shopify-style workspace.</p>
+<h2>The workspace</h2>
+<ul>
+<li><strong>Topbar</strong> — page picker, device widths, undo/redo, preview language, refresh, view, save, publish, discard.</li>
+<li><strong>Left rail</strong> — sections, navigation, reusable sections, SEO, page CSS, history, page settings.</li>
+<li><strong>Left panel</strong> — drag-reorder section list, visibility, duplicate/delete and insert points.</li>
+<li><strong>Centre</strong> — live iframe preview. Click a section to select it; field edits replace the section without reloading the page.</li>
+<li><strong>Right inspector</strong> — grouped fields, repeaters, image/icon/link pickers and advanced controls.</li>
+</ul>
+<h2>Draft and publish</h2>
+<p>Save writes a draft. The live page stays unchanged. Publish promotes the draft, bumps the content version and writes a revision. Restore copies a revision back and creates a new revision. Discard drops the draft.</p>
+<pre><code>Page.route                  public path
+Page.get_sections()         published sections
+Page.get_draft_sections()   draft fallback
+Page.publish()              promote + revision
+Page.create_revision()      immutable snapshot</code></pre>
+<h2>Section JSON</h2>
+<pre><code>{
+  "id": "sec_a1b2c3",
+  "type": "hero",
+  "visible": true,
+  "settings": {"title": "Auto care that keeps you moving."},
+  "items": [{"title": "Slide one", "image": "/media/..."}],
+  "translations": {
+    "fr": {"settings": {"title": "..."}, "items": [...]}
+  }
+}</code></pre>
+<h2>Section library</h2>
+<p>There are 53 shipped section types: headers, rich text, image/text, feature grids, stats, process steps, values, timeline, services tabs, service detail, FAQ, pricing, testimonials, team, blog listings, article body/footer, project detail, product detail, CTA, booking, newsletter, contact, map, gallery, video, quote, logos, sitemap, style guide, 404, spacer and custom HTML.</p>
+<h2>Adding a section</h2>
+<ol>
+<li>Add the definition in <code>apps/cms/section_library.py</code>.</li>
+<li>Add <code>templates/cms/sections/&lt;type&gt;.html</code>.</li>
+<li>Add object context in <code>renderer.section_data</code> if it queries models.</li>
+<li>Seed a default layout if it ships on a page.</li>
+<li>Add render + editor tests.</li>
+</ol>
+<h2>Media, icons and links</h2>
+<p>The media picker lists and uploads to the configured storage (local, S3 or CloudFront). The icon picker is a curated Font Awesome 6 Free set. The link picker lists pages, services, projects, journal posts, products and team profiles.</p>
+<h2>Translations</h2>
+<p>The preview language selector edits per-section overrides. Empty overrides inherit English. UI strings are handled separately by gettext.</p>
+<div class="callout"><i class="fa-solid fa-lightbulb"></i><div><strong>Inline live editing.</strong> Field changes are debounced, rendered by the section preview endpoint and posted into the iframe. Structural changes reload the preview.</div></div>
+</article></main>
+</div></main>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Deploy</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a></span></div></footer>
+<script src="assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Space dashboard — RepCar documentation</title>
+<meta name="description" content="The staff shell, lists, forms, settings and analytics.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://repcar.dakidarts.com/dashboard.html">
+<meta property="og:title" content="Space dashboard — RepCar"><meta property="og:description" content="The staff shell, lists, forms, settings and analytics.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://repcar.dakidarts.com/dashboard.html">
+<meta name="theme-color" content="#0b2154">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-inner">
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu"><i class="fa-solid fa-bars"></i></button>
+  <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
+  <nav class="topnav" aria-label="Primary"><a href="overview.html" class="">Overview</a><a href="content-studio.html" class="">Content Studio</a><a href="payments.html" class="">Payments</a><a href="licensing.html" class="">Licensing</a><a href="deployment.html" class="">Deploy</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
+    <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    <a class="btn btn-sm btn-primary" href="https://dakidarts.com" target="_blank" rel="noopener">Buy</a>
+  </div>
+</div></header>
+<main id="main"><div class="docs-layout">
+  <aside class="docs-sidebar" aria-label="Documentation">
+    <div class="docs-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search the manual…" aria-label="Search documentation" data-docs-search></div>
+    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="installation.html" class="">Installation</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="active">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Distribution</a><a href="deployment.html" class="">Deployment</a><a href="i18n.html" class="">Internationalisation</a><a href="testing.html" class="">Testing</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
+  </aside>
+  <main class="docs-main"><article>
+<h1>Space dashboard</h1>
+<p><code>/space/</code> is the only staff surface. It uses the Spark-derived dashboard framework in <code>static/dashboard/</code> with RepCar colours, Font Awesome icons and light/dark themes.</p>
+<h2>Shell</h2>
+<ul>
+<li>Navy sidebar with grouped navigation and live counts.</li>
+<li>Topbar with quick create, global search, notifications, theme toggle and profile menu.</li>
+<li>Page header with actions, stat cards, filter bars, paginated tables and empty states.</li>
+</ul>
+<h2>List surfaces</h2>
+<p>Lists show image thumbnails for products, media, projects and team; icons for records without images. Search/filter bars are real GET forms. Row actions open, edit, view or delete with confirmation. Every list paginates.</p>
+<h2>Forms</h2>
+<p>Model forms use a two-column fieldset layout with a sticky save rail. JSON fields accept lists/objects. Uploads are multipart. Validation errors are inline.</p>
+<h2>Settings tabs</h2>
+<table><thead><tr><th>Tab</th><th>Controls</th></tr></thead><tbody>
+<tr><td>General</td><td>Brand, legal name, domain, currency, locale, timezone, founded year, owner.</td></tr>
+<tr><td>Brand</td><td>Logos, mark, favicon, OG image, announcement, demo notice, maintenance.</td></tr>
+<tr><td>Theme</td><td>Light/dark colour tokens, fonts, radii, shadows, custom CSS/JS.</td></tr>
+<tr><td>Contact</td><td>Phone, emails, address, map, hours.</td></tr>
+<tr><td>Social</td><td>Topbar/footer profiles.</td></tr>
+<tr><td>Commerce</td><td>Tax, stock, booking rules and feature flags.</td></tr>
+<tr><td>Email</td><td>SMTP/API provider, test connection.</td></tr>
+<tr><td>Payments</td><td>Stripe/PayPal/Flutterwave credentials, modes and webhook secrets.</td></tr>
+<tr><td>Sign-in</td><td>Google/GitHub/LinkedIn/Apple OAuth credentials.</td></tr>
+<tr><td>SEO</td><td>Default metadata and analytics IDs.</td></tr>
+<tr><td>License</td><td>Dakid Arts LicenseHub status.</td></tr>
+<tr><td>Distribution</td><td>Edition and storage summary.</td></tr>
+</tbody></table>
+<h2>Analytics</h2>
+<p>First-party page views, unique visitors, conversion, revenue, bookings, devices, top pages, referrers, searches, services and products. No third-party script is required.</p>
+<h2>Theme</h2>
+<p>The console theme toggle stores <code>repcar-console-theme</code>. All components must be checked in light and dark mode. No decorative dots, pulsing indicators, one-corner borders or gradients.</p>
+</article></main>
+</div></main>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Deploy</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a></span></div></footer>
+<script src="assets/docs.js"></script>
+</body>
+</html>

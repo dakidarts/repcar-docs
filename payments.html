@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payments — RepCar documentation</title>
+<meta name="description" content="Stripe, PayPal and Flutterwave v4 with signed webhooks.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://repcar.dakidarts.com/payments.html">
+<meta property="og:title" content="Payments — RepCar"><meta property="og:description" content="Stripe, PayPal and Flutterwave v4 with signed webhooks.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://repcar.dakidarts.com/payments.html">
+<meta name="theme-color" content="#0b2154">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-inner">
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu"><i class="fa-solid fa-bars"></i></button>
+  <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
+  <nav class="topnav" aria-label="Primary"><a href="overview.html" class="">Overview</a><a href="content-studio.html" class="">Content Studio</a><a href="payments.html" class="active">Payments</a><a href="licensing.html" class="">Licensing</a><a href="deployment.html" class="">Deploy</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
+    <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    <a class="btn btn-sm btn-primary" href="https://dakidarts.com" target="_blank" rel="noopener">Buy</a>
+  </div>
+</div></header>
+<main id="main"><div class="docs-layout">
+  <aside class="docs-sidebar" aria-label="Documentation">
+    <div class="docs-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search the manual…" aria-label="Search documentation" data-docs-search></div>
+    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="installation.html" class="">Installation</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="active">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Distribution</a><a href="deployment.html" class="">Deployment</a><a href="i18n.html" class="">Internationalisation</a><a href="testing.html" class="">Testing</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
+  </aside>
+  <main class="docs-main"><article>
+<h1>Payments</h1>
+<p>Checkout creates a <code>PaymentIntent</code>. Provider secrets are encrypted at rest and write-only in the console. A provider is offered only when enabled, configured and ready.</p>
+<h2>Stripe</h2>
+<pre><code>POST /v1/checkout/sessions
+success_url = /checkout/return/&lt;order&gt;?provider=stripe&amp;session_id={CHECKOUT_SESSION_ID}
+metadata[intent] = PAY-...</code></pre>
+<p>Webhooks verify <code>Stripe-Signature</code> as HMAC-SHA256 of <code>timestamp.body</code> with a 5-minute tolerance. <code>checkout.session.completed</code> finalises the intent; <code>checkout.session.expired</code> cancels it.</p>
+<h2>PayPal</h2>
+<p>OAuth client credentials, Orders v2 create, hosted approval, capture and webhook verification through <code>/v1/notifications/verify-webhook-signature</code>.</p>
+<h2>Flutterwave v4</h2>
+<p>OAuth 2.0 token (10-minute lifetime), customer creation, payment method creation, charge creation, next-action handling, verification and HMAC-SHA256 webhook verification.</p>
+<ul>
+<li>Card fields are encrypted with AES-256-GCM using the provider encryption key.</li>
+<li>Base URL is the sandbox or production v4 environment.</li>
+<li><code>X-Idempotency-Key</code> and <code>X-Trace-Id</code> are sent.</li>
+<li>OTP, PIN, AVS, redirect and payment-instruction next actions are handled.</li>
+</ul>
+<h2>Webhooks</h2>
+<table><thead><tr><th>Provider</th><th>Endpoint</th></tr></thead><tbody>
+<tr><td>Stripe</td><td><code>/webhooks/stripe/</code></td></tr>
+<tr><td>PayPal</td><td><code>/webhooks/paypal/</code></td></tr>
+<tr><td>Flutterwave</td><td><code>/webhooks/flutterwave/</code></td></tr>
+</tbody></table>
+<p>Events are stored in <code>WebhookEvent</code> with a unique provider/event ID. Duplicates are acknowledged without repeating fulfilment. A signed success writes a <code>Transaction</code>, updates the order/invoice, notifies customer and staff and logs an audit row.</p>
+<h2>Invoices</h2>
+<p>Invoices have a public token and a hosted payment page. Each provider button creates an intent for the balance. Line items, tax, discount and amount paid recalculate on save.</p>
+<div class="callout callout--warn"><i class="fa-solid fa-shield-halved"></i><div><strong>Never trust an unsigned webhook.</strong> Use the raw request body for signature checks. Never log provider secrets.</div></div>
+</article></main>
+</div></main>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Deploy</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a></span></div></footer>
+<script src="assets/docs.js"></script>
+</body>
+</html>

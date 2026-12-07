@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview — RepCar documentation</title>
+<meta name="description" content="What RepCar is, who it is for and what ships.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://repcar.dakidarts.com/overview.html">
+<meta property="og:title" content="Overview — RepCar"><meta property="og:description" content="What RepCar is, who it is for and what ships.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://repcar.dakidarts.com/overview.html">
+<meta name="theme-color" content="#0b2154">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-inner">
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu"><i class="fa-solid fa-bars"></i></button>
+  <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
+  <nav class="topnav" aria-label="Primary"><a href="overview.html" class="active">Overview</a><a href="content-studio.html" class="">Content Studio</a><a href="payments.html" class="">Payments</a><a href="licensing.html" class="">Licensing</a><a href="deployment.html" class="">Deploy</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
+    <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    <a class="btn btn-sm btn-primary" href="https://dakidarts.com" target="_blank" rel="noopener">Buy</a>
+  </div>
+</div></header>
+<main id="main"><div class="docs-layout">
+  <aside class="docs-sidebar" aria-label="Documentation">
+    <div class="docs-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search the manual…" aria-label="Search documentation" data-docs-search></div>
+    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="active">Overview</a><a href="installation.html" class="">Installation</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Distribution</a><a href="deployment.html" class="">Deployment</a><a href="i18n.html" class="">Internationalisation</a><a href="testing.html" class="">Testing</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
+  </aside>
+  <main class="docs-main"><article>
+<h1>RepCar, end to end</h1>
+<p class="lead">RepCar is a Django 5.2 automotive service platform built from a polished static HTML template. It is not a UI kit with empty placeholders: public pages, the visual editor, the workshop workbench, commerce, payments, marketing, support, notifications and analytics are wired.</p>
+<div class="callout"><i class="fa-solid fa-circle-info"></i><div><strong>Start here.</strong> Run the quick start, seed the demo, then open <code>/space/studio/</code> and rebuild a page.</div></div>
+<h2>What ships</h2>
+<table><thead><tr><th>Surface</th><th>What is included</th></tr></thead><tbody>
+<tr><td>Public site</td><td>Home, about, services, categories, tags, projects, journal, shop, team, reviews, booking, contact, pricing, FAQ, legal, sitemap, style guide and 404.</td></tr>
+<tr><td>Content Studio</td><td>Page/section JSON, draft/publish, revisions, Shopify-style editor, live preview, media/icon/link pickers, reusable sections, per-page CSS, translations.</td></tr>
+<tr><td>Service workspace</td><td>Bookings, SLA, appointments, job cards, tasks, parts, time entries, notes, inspections, invoices, estimates, technicians, hiring.</td></tr>
+<tr><td>Commerce</td><td>Products, variants, stock movements, carts, coupons, orders, reviews, invoices.</td></tr>
+<tr><td>Payments</td><td>Stripe Checkout, PayPal Orders v2, Flutterwave v4 OAuth/charges with signed, idempotent webhooks.</td></tr>
+<tr><td>Marketing</td><td>Newsletter double opt-in, segments, Email Studio, campaigns, SMTP/API providers, open/click tracking.</td></tr>
+<tr><td>Support</td><td>Tickets, contact messages, website chat, canned responses, notification fan-out.</td></tr>
+<tr><td>Branding</td><td>Site name, legal name, contact, hours, logos, favicon, social, palette, fonts, radii, SEO and feature flags from the console.</td></tr>
+<tr><td>Locales</td><td>English, French, Spanish, German, Portuguese and Arabic with RTL.</td></tr>
+</tbody></table>
+<h2>Who it is for</h2>
+<div class="feature-grid">
+<article class="feature-card"><i class="fa-solid fa-screwdriver-wrench"></i><h3>Independent workshops</h3><p>Bookings, job cards, estimates and invoices in one workbench.</p></article>
+<article class="feature-card"><i class="fa-solid fa-store"></i><h3>Parts shops</h3><p>Products, stock and hosted checkout without a second stack.</p></article>
+<article class="feature-card"><i class="fa-solid fa-pen-ruler"></i><h3>Agencies and buyers</h3><p>Rebrand everything, rebuild every page and resell the setup.</p></article>
+</div>
+<h2>Architecture in one minute</h2>
+<ul>
+<li><strong>Pages</strong> are database records with JSON sections; <strong>template pages</strong> are shared layouts for service/project/post/product/team detail and archive routes.</li>
+<li><strong>Ops</strong> live in services, not views: payments, email, notifications, licensing.</li>
+<li><strong>Space</strong> is the only staff shell, built on the Spark-derived dashboard in <code>static/dashboard/</code>.</li>
+<li><strong>Three editions</strong> share one codebase: Dakid Arts (licence enforced), Codester (no enforcement), demo (read-only).</li>
+</ul>
+<h2>Next steps</h2>
+<p><a class="btn btn-primary" href="installation.html">Install RepCar</a> <a class="btn btn-outline" href="content-studio.html">Tour Content Studio</a></p>
+</article></main>
+</div></main>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Deploy</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a></span></div></footer>
+<script src="assets/docs.js"></script>
+</body>
+</html>

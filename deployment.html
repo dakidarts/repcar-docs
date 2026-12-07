@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment — RepCar documentation</title>
+<meta name="description" content="The demo VPS, gunicorn, nginx and the docs host.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://repcar.dakidarts.com/deployment.html">
+<meta property="og:title" content="Deployment — RepCar"><meta property="og:description" content="The demo VPS, gunicorn, nginx and the docs host.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://repcar.dakidarts.com/deployment.html">
+<meta name="theme-color" content="#0b2154">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/docs.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar"><div class="topbar-inner">
+  <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu"><i class="fa-solid fa-bars"></i></button>
+  <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
+  <nav class="topnav" aria-label="Primary"><a href="overview.html" class="">Overview</a><a href="content-studio.html" class="">Content Studio</a><a href="payments.html" class="">Payments</a><a href="licensing.html" class="">Licensing</a><a href="deployment.html" class="active">Deploy</a><a href="screenshots.html" class="">Screenshots</a></nav>
+  <div class="top-actions">
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>
+    <a class="btn btn-sm btn-outline" href="https://demo-repcar.dakidarts.com" target="_blank" rel="noopener">Live demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    <a class="btn btn-sm btn-primary" href="https://dakidarts.com" target="_blank" rel="noopener">Buy</a>
+  </div>
+</div></header>
+<main id="main"><div class="docs-layout">
+  <aside class="docs-sidebar" aria-label="Documentation">
+    <div class="docs-search"><i class="fa-solid fa-magnifying-glass"></i><input type="search" placeholder="Search the manual…" aria-label="Search documentation" data-docs-search></div>
+    <nav class="docs-nav"><div class="docs-group">Start</div><a href="overview.html" class="">Overview</a><a href="installation.html" class="">Installation</a><div class="docs-group">Product</div><a href="content-studio.html" class="">Content Studio</a><a href="dashboard.html" class="">Space dashboard</a><a href="services.html" class="">Service workspace</a><a href="commerce.html" class="">Commerce</a><a href="payments.html" class="">Payments</a><a href="marketing.html" class="">Marketing</a><div class="docs-group">Operations</div><a href="licensing.html" class="">Licensing</a><a href="distribution.html" class="">Distribution</a><a href="deployment.html" class="active">Deployment</a><a href="i18n.html" class="">Internationalisation</a><a href="testing.html" class="">Testing</a><div class="docs-group">Gallery</div><a href="screenshots.html" class="">Screenshots</a></nav>
+  </aside>
+  <main class="docs-main"><article>
+<h1>Deployment</h1>
+<table><thead><tr><th>Target</th><th>Value</th></tr></thead><tbody>
+<tr><td>App directory</td><td><code>/home/dakid/djapps/repcar</code></td></tr>
+<tr><td>Gunicorn</td><td><code>127.0.0.1:8067</code></td></tr>
+<tr><td>Demo</td><td><code>https://demo-repcar.dakidarts.com</code></td></tr>
+<tr><td>Docs</td><td><code>https://repcar.dakidarts.com</code></td></tr>
+</tbody></table>
+<h2>Provision</h2>
+<pre><code>bash deploy/demo/prepare.sh</code></pre>
+<p>Copies the repo, creates the venv, installs requirements, migrates, collects static, seeds, installs the systemd unit and starts gunicorn.</p>
+<h2>Nginx</h2>
+<pre><code>sudo cp deploy/nginx-demo-repcar.conf /etc/nginx/sites-available/repcar-demo
+sudo ln -s /etc/nginx/sites-available/repcar-demo /etc/nginx/sites-enabled/
+sudo nginx -t &amp;&amp; sudo systemctl reload nginx
+sudo certbot --nginx -d demo-repcar.dakidarts.com</code></pre>
+<h2>Docs</h2>
+<p>Publish this <code>documentations/</code> folder to <code>/home/dakid/djapps/repcar-docs</code> and enable <code>deploy/nginx-docs-repcar.conf</code>.</p>
+<h2>Storage</h2>
+<p>Set <code>USE_S3_MEDIA=1</code>, bucket, region, keys and <code>AWS_CLOUDFRONT_DOMAIN</code> in <code>.env</code>. Django switches to S3 storage without a migration. CloudFront becomes the public media domain.</p>
+<h2>Backups and health</h2>
+<ul>
+<li><code>/health/</code> checks database and cache.</li>
+<li>Back up SQLite/PostgreSQL and media (or enable S3 versioning).</li>
+<li>Review Space → System health, webhook events and the audit log.</li>
+</ul>
+</article></main>
+</div></main>
+<footer class="footer"><div class="footer-inner"><span>RepCar · Django 5.2 · v1.0.0</span><span><a href="overview.html">Manual</a> · <a href="deployment.html">Deploy</a> · <a href="licensing.html">License</a> · <a href="https://dakidarts.com" target="_blank" rel="noopener">Dakid Arts</a></span></div></footer>
+<script src="assets/docs.js"></script>
+</body>
+</html>

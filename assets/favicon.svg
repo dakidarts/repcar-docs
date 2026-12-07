@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="RepCar">
+  <rect width="512" height="512" rx="116" fill="#D81324"/>
+  <path d="M154 384V128h116c67 0 108 34 108 91 0 38-21 67-57 81l70 84h-71l-62-76h-43v76h-61zm61-128h51c31 0 50-16 50-39s-19-39-50-39h-51v78z" fill="#FFFFFF"/>
+  <rect x="154" y="404" width="204" height="14" rx="7" fill="#FFFFFF" opacity=".38"/>
+</svg>

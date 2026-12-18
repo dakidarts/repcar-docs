@@ -46,10 +46,11 @@ PAGES = {
 <tr><td>Workshop</td><td>Take booking requests, schedule appointments, open job cards, add parts and labour, record time and notes, inspect vehicles and create estimates and invoices.</td></tr>
 <tr><td>Shop</td><td>Sell parts with products, variants, stock, carts, coupons, orders and moderated reviews.</td></tr>
 <tr><td>Payments</td><td>Accept hosted checkout from Stripe, PayPal or Flutterwave and reconcile the order and invoice automatically.</td></tr>
-<tr><td>Marketing</td><td>Collect newsletter subscribers, build emails, send campaigns and see opens and clicks.</td></tr>
+<tr><td>Marketing</td><td>Collect newsletter subscribers, design emails in a rich block editor, edit every transactional and notification email, send campaigns and see opens and clicks.</td></tr>
 <tr><td>Support</td><td>Answer contact messages, support tickets and website chat from one queue.</td></tr>
-<tr><td>Customer account</td><td>Vehicles, bookings, orders, invoices, saved Stripe cards, notifications, support, privacy export and account closure.</td></tr>
-<tr><td>Brand and theme</td><td>Change the name, logos, favicon, contact details, social links, colours, fonts, radii and SEO from the console. No code required.</td></tr>
+<tr><td>Customer account</td><td>A rich account panel with profile photo, grouped navigation and live counters: vehicles, bookings, orders, invoices, saved Stripe cards, notifications, support, privacy export and account closure.</td></tr>
+<tr><td>Brand and theme</td><td>Change the name, logos, favicon, contact details, social links, colours, fonts, radii and SEO from the console. The staff sidebar follows the same theme tokens. No code required.</td></tr>
+<tr><td>Media and CDN</td><td>Upload to a local library or S3, serve through CloudFront, sync an existing local library to the CDN and keep a details drawer with dimensions, tags, variants and usage.</td></tr>
 <tr><td>Languages</td><td>English, French, Spanish, German, Portuguese and Arabic, including right-to-left layout.</td></tr>
 </tbody></table></div>
 
@@ -102,8 +103,10 @@ PAGES = {
     <article class="feature-card"><i class="fa-solid fa-table-cells-large"></i><h3>55 section types</h3><p>Hero, rich text, image and text, stats, tabs, pricing, FAQ, team, reviews, gallery, map, booking, newsletter, contact, sitemap, style guide, 404 and more.</p></article>
     <article class="feature-card"><i class="fa-solid fa-palette"></i><h3>Dynamic design tokens</h3><p>Brand name, logos, favicon, colours, fonts, radii, shadows, SEO defaults, social links and contact details all come from SiteSettings and ThemeSettings.</p></article>
     <article class="feature-card"><i class="fa-solid fa-language"></i><h3>Content translations</h3><p>Every section stores per-language overrides in JSON. Empty overrides inherit English. Arabic switches the whole public shell to RTL.</p></article>
-    <article class="feature-card"><i class="fa-regular fa-images"></i><h3>Media library</h3><p>Folders, tags, checksum, dimensions, focal point and usage rows. Local media in development, S3 plus CloudFront when configured.</p></article>
-    <article class="feature-card"><i class="fa-solid fa-rectangle-ad"></i><h3>Banners and announcements</h3><p>Scheduled, audience-aware and dismissible banners with real impression and click events instead of a static promo bar.</p></article>
+    <article class="feature-card"><i class="fa-regular fa-images"></i><h3>Media library and CDN</h3><p>Folders, tags, checksum, dimensions, focal point, generated sizes and usage rows in a right-side details drawer.</p><ul><li>Local disk, S3 or S3 + CloudFront</li><li>Sync an existing local library to the CDN</li><li>Serve every media URL from the CDN when configured</li></ul></article>
+    <article class="feature-card"><i class="fa-regular fa-envelope"></i><h3>Email Studio</h3><p>A rich block editor for marketing, transactional and notification email, with a media picker and real preview boxes in the list.</p><ul><li>Every system email editable by key</li><li>Undo/redo, device widths, inspector</li><li>Revisions you can restore</li></ul></article>
+    <article class="feature-card"><i class="fa-solid fa-rectangle-ad"></i><h3>Banner and popup Studio</h3><p>Template gallery for bars, cards, split images, video backgrounds and popups, with a live preview and real impression/click events.</p><ul><li>Popup delay, frequency and position</li><li>Image and video from the media library</li><li>Audience and schedule targeting</li></ul></article>
+    <article class="feature-card"><i class="fa-solid fa-circle-user"></i><h3>Customer account panel</h3><p>A photo-led identity panel with live counters and grouped navigation for the garage, billing, inbox and settings.</p></article>
   </div>
 </div></section>
 <section class="landing-section section-muted"><div class="container">
@@ -696,7 +699,11 @@ metadata[intent] = PAY-...</code></pre>
 <h2>Newsletter</h2>
 <p>Lists support double opt-in, confirm/unsubscribe tokens, suppression and per-recipient tracking. The public footer/section forms post to the subscribe endpoint and show a status message.</p>
 <h2>Email Studio</h2>
-<p>Email templates are JSON block lists: hero, text, image, button, divider, spacer, footer and HTML. The editor has a block palette, sortable block list, subject/preheader settings and a live compiled preview. Saving stores the block JSON and an HTML snapshot.</p>
+<p>The Email Studio is a full block editor: a searchable block library (brand header, hero, text, image, button, quote, stats, two columns, divider, spacer, footer and custom HTML), drag-to-reorder structure, undo/redo, device widths, a live rendered preview and a per-block inspector. Image fields open the media library picker, so a photo is chosen once and reused everywhere.</p>
+<p>Every transactional and notification email is an editable template with a stable key. The password reset, welcome, order, payment, invoice, booking, appointment, service reminder, support, contact, newsletter and staff notification defaults are seeded on install; a buyer can rewrite the copy or design without touching Python. The template list renders each design in a real preview box, and the editor keeps revisions you can restore.</p>
+<figure class="browser-frame"><div class="browser-bar"><i class="fa-solid fa-lock"></i>demo-repcar.dakidarts.com/space/studio/emails/</div><img src="assets/screens/email-editor.jpg" alt="RepCar Email Studio with block library, live preview and inspector" loading="lazy"></figure>
+<h2>Banners and popups</h2>
+<p>The Banner Studio shares the same visual approach. Pick a template (announcement bar, card, split image, video background, popup card or popup with image), edit the copy and colours, choose media from the library, and watch the live preview. Popups have a delay, frequency (every visit, session, day or week) and position, and each impression, click and dismissal is measured.</p>
 <h2>Campaigns</h2>
 <ol>
 <li>Choose a template, list and optional segment.</li>
@@ -1200,8 +1207,11 @@ sudo systemctl restart repcar</code></pre>
   <p>The editing surface: section list, live preview, inspector, media library and Email Studio.</p>
   <div class="shot-grid shot-grid--3">
     <figure class="shot-card"><img src="assets/screens/studio.jpg" alt="RepCar Content Studio" loading="lazy"><figcaption><strong>Content Studio</strong><span>Left rail, live preview and right inspector.</span></figcaption></figure>
-    <figure class="shot-card"><img src="assets/screens/media.jpg" alt="RepCar media library" loading="lazy"><figcaption><strong>Media library</strong><span>Folders, dimensions, tags and usage.</span></figcaption></figure>
-    <figure class="shot-card"><img src="assets/screens/emails.jpg" alt="RepCar Email Studio" loading="lazy"><figcaption><strong>Email Studio</strong><span>Block templates and compiled previews.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/media.jpg" alt="RepCar media library with details drawer" loading="lazy"><figcaption><strong>Media library</strong><span>Facets, bulk actions and a drawer with dimensions, variants, tags, CDN state and usage.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/emails.jpg" alt="RepCar Email Studio template list" loading="lazy"><figcaption><strong>Email Studio</strong><span>Every transactional, notification and marketing template with a rendered preview box.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/email-editor.jpg" alt="RepCar Email Studio block editor" loading="lazy"><figcaption><strong>Email editor</strong><span>Block library, drag reorder, undo/redo, device preview, inspector and media picker.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/banners.jpg" alt="RepCar Banner Studio list" loading="lazy"><figcaption><strong>Banner studio</strong><span>Announcement bars, cards, video and popups with real impressions and clicks.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/banner-editor.jpg" alt="RepCar Banner Studio editor" loading="lazy"><figcaption><strong>Banner editor</strong><span>Template gallery, live preview, popup scheduling and library media.</span></figcaption></figure>
   </div>
 </div>
 
@@ -1232,7 +1242,8 @@ sudo systemctl restart repcar</code></pre>
   <div class="shot-grid shot-grid--3">
     <figure class="shot-card"><img src="assets/screens/auth.jpg" alt="RepCar sign-in" loading="lazy"><figcaption><strong>Sign in</strong><span>Split layout with secure account context.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/signup.jpg" alt="RepCar create account" loading="lazy"><figcaption><strong>Create account</strong><span>Real validation, terms and marketing opt-in.</span></figcaption></figure>
-    <figure class="shot-card"><img src="assets/screens/account.jpg" alt="RepCar customer account home" loading="lazy"><figcaption><strong>Account home</strong><span>Appointments, balance, orders, reminders and support.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/account.jpg" alt="RepCar customer account home" loading="lazy"><figcaption><strong>Account home</strong><span>Profile panel with counters, grouped navigation, appointments, balance and support.</span></figcaption></figure>
+    <figure class="shot-card"><img src="assets/screens/account-profile.jpg" alt="RepCar account profile page" loading="lazy"><figcaption><strong>Profile</strong><span>Profile photo, contact details, locale, timezone and marketing preference.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/vehicle-history.jpg" alt="RepCar customer vehicle history" loading="lazy"><figcaption><strong>Vehicle history</strong><span>Health checks, reminders, job cards and bookings.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/payment-methods.jpg" alt="RepCar saved payment methods" loading="lazy"><figcaption><strong>Saved cards</strong><span>Stripe-backed cards, default choice and remote detach.</span></figcaption></figure>
     <figure class="shot-card"><img src="assets/screens/account-privacy.jpg" alt="RepCar account privacy controls" loading="lazy"><figcaption><strong>Privacy controls</strong><span>Data export, consent choices and account closure.</span></figcaption></figure>
@@ -1283,7 +1294,7 @@ def shell(title: str, description: str, current: str, body: str, *, landing: boo
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="topbar"><div class="topbar-inner">
   <button class="icon-btn mobile-toggle" type="button" data-nav-toggle aria-label="Open documentation menu" aria-controls="{nav_controls}" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
-  <a class="brand" href="index.html"><i class="fa-solid fa-car-side" style="color:var(--brand);font-size:1.3rem"></i><div><strong>RepCar</strong><span>Documentation</span></div></a>
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" alt="" width="32" height="32"><div><strong>RepCar</strong><span>Documentation</span></div></a>
   <nav class="topnav" id="primaryNav" aria-label="Primary">{nav}</nav>
   <div class="top-actions">
     <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle colour theme"><i class="fa-regular fa-moon"></i></button>

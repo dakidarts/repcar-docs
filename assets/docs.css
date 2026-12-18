@@ -34,7 +34,19 @@ pre { background: var(--navy-deep); color: #e6edf7; padding: 1rem; border-radius
 .topbar { height: var(--topbar); position: sticky; top: 0; z-index: 100; background: var(--surface); border-bottom: 1px solid var(--border); }
 .topbar-inner { height: 100%; max-width: 1500px; margin: 0 auto; padding: 0 1.2rem; display: flex; align-items: center; gap: 1rem; }
 .brand { display: flex; align-items: center; gap: .6rem; color: var(--text); flex: none; }
-.brand img { width: 34px; height: 34px; }
+.brand img { width: 34px; height: 34px; border-radius: 9px; box-shadow: 0 0 0 1px var(--border); }
+.feature-card, .shot-card, .edition-card, .step-card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.feature-card:hover, .shot-card:hover, .edition-card:hover, .step-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--border-strong); }
+@media (prefers-reduced-motion: reduce) { .feature-card, .shot-card, .edition-card, .step-card { transition: none; } .feature-card:hover, .shot-card:hover, .edition-card:hover, .step-card:hover { transform: none; } }
+.badge-row { display: flex; flex-wrap: wrap; gap: .35rem; margin: .6rem 0 0; }
+.badge { display: inline-flex; align-items: center; gap: .3rem; border: 1px solid var(--border); background: var(--surface); color: var(--muted); border-radius: 999px; padding: .18rem .55rem; font-size: .62rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.badge i { color: var(--brand); }
+.hero .badge { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); color: #dbe3ef; }
+.hero .badge i { color: #ffd7a8; }
+.figure-caption { color: var(--muted); font-size: .72rem; margin: .35rem 0 0; }
+.prose-figure { margin: 1.2rem 0; }
+.prose-figure .browser-frame { box-shadow: var(--shadow); }
+.prose-figure .browser-bar { font-size: .62rem; }
 .brand strong { font-family: var(--font-display); font-size: 1.05rem; }
 .brand span { font-size: .62rem; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); font-weight: 700; }
 .topnav { display: flex; align-items: center; gap: .15rem; margin-left: 1rem; flex: 1; }

@@ -10,7 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://repcar.dakidarts.com"><img alt="Documentation" src="https://img.shields.io/badge/docs-repcar.dakidarts.com-d81324?style=flat-square"></a>
+  <img alt="Version 1.0.0" src="https://img.shields.io/badge/version-1.0.0-d81324?style=flat-square">
+  <a href="https://repcar.dakidarts.com"><img alt="Documentation" src="https://img.shields.io/badge/docs-repcar.dakidarts.com-0b2154?style=flat-square"></a>
   <img alt="Django 5.2" src="https://img.shields.io/badge/Django-5.2-0b2154?style=flat-square&logo=django&logoColor=white">
   <img alt="Python 3.11–3.14" src="https://img.shields.io/badge/Python-3.11%E2%80%933.14-3776AB?style=flat-square&logo=python&logoColor=white">
   <img alt="PostgreSQL or SQLite" src="https://img.shields.io/badge/database-PostgreSQL%20%7C%20SQLite-336791?style=flat-square&logo=postgresql&logoColor=white">
